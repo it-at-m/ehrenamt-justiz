@@ -229,7 +229,7 @@
                             </configOptions>
                             <library>webclient</library>
                             <inputSpec>${project.basedir}/src/main/resources/openapi/ewopersonen.json</inputSpec>
-                            <output>${project.basedir}</output>
+                            <output>${project.build.directory}/generated-sources/openapi</output>
                             <modelPackage>de.muenchen.ewo.generated</modelPackage>
                             <generatorName>java</generatorName>
                             <generateApiDocumentation>false</generateApiDocumentation>

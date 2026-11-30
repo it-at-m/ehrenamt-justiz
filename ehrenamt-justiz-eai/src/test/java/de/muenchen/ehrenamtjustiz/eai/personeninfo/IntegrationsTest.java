@@ -12,7 +12,6 @@ import de.muenchen.ehrenamtjustiz.api.Geschlecht;
 import de.muenchen.ehrenamtjustiz.api.Wohnungsstatus;
 import de.muenchen.ehrenamtjustiz.eai.personeninfo.config.Configuration;
 import de.muenchen.ehrenamtjustiz.eai.personeninfo.route.RouteBuilder;
-import de.muenchen.ewo.generated.PersonErweitert;
 import java.io.File;
 import java.util.List;
 import org.apache.camel.CamelContext;
@@ -40,7 +39,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -76,9 +74,7 @@ class IntegrationsTest {
     @BeforeEach
     void setUp() throws Exception {
         if (!routeAdvised) {
-            AdviceWith.adviceWith(camelContext, "route.sndToEWOPERSONENINFO", a -> {
-                a.weaveById(RouteBuilder.ID_PERSONENINFOCALL).replace().to("mock:producer");
-            });
+            AdviceWith.adviceWith(camelContext, "route.sndToEWOPERSONENINFO", a -> a.weaveById(RouteBuilder.ID_PERSONENINFOCALL).replace().to("mock:producer"));
             routeAdvised = true;
         }
         producerMock.reset();
@@ -340,14 +336,13 @@ class IntegrationsTest {
     }
 
     @Test
-    void givenOMAndInvalidResponse_thenFailedEwoSucheMitOM() throws Exception {
+    void givenOMAndEmptyResponse_thenSuccessEwoSucheMitOM() throws Exception {
         producerMock.whenAnyExchangeReceived(exchange -> {
 
             final String jsonPersonErweitert = FileUtils.readFileToString(new File("src/test/resources/testnachrichten/EWOSucheKeinResponse.json"),
                     UTF_8);
-            ObjectMapper objectMapper = new JsonMapper();
-            final PersonErweitert personErweitert = objectMapper.readValue(jsonPersonErweitert, PersonErweitert.class);
-            exchange.getIn().setBody(personErweitert);
+
+            exchange.getIn().setBody(jsonPersonErweitert);
         });
         producerMock.expectedMessageCount(1);
 
@@ -363,7 +358,7 @@ class IntegrationsTest {
                 .uri("http://localhost:" + serverport + basePath + "/eairoutes/ewosuchemitom/162015039514")
                 .accept(MediaType.APPLICATION_JSON)
                 .exchange()
-                .expectStatus().is5xxServerError();
+                .expectStatus().is2xxSuccessful();
 
         producerMock.assertIsSatisfied();
     }

@@ -18,7 +18,7 @@ api:
   producer:
     user:
     password:
-    host:
+    host: https://micro-ewo-apigateway-eai-service-test-ewo-eai.muenchen.de:8443
 
 logging:
   include-application-group: false # disabled because application group is only relevant when deployed

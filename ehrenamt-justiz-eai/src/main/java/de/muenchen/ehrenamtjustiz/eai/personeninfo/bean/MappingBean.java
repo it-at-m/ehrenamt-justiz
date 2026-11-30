@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
@@ -96,6 +97,7 @@ public class MappingBean {
                 response.setVorname(namen.getVornamen()
                         .stream()
                         .map(VornameType::getVorname)
+                        .filter(Objects::nonNull)
                         .reduce((s1, s2) -> s1 + " " + s2)
                         .orElse(null));
             }

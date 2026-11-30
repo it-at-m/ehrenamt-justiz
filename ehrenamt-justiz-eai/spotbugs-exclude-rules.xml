@@ -7,7 +7,6 @@
         <Bug pattern="EI_EXPOSE_REP2"/> <!-- Rule is ignored because spring uses dependency injection. The classes that are injected will be managed by Spring, meaning they do not need to be immutable. See https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html -->
     </Match>
     <Match>
-        <Package name="~.*generated.*"
-                 pattern="EI_EXPOSE_REP"/> <!-- api classes -->
+        <Package name="~.*generated.*"/>
     </Match>
 </FindBugsFilter>
