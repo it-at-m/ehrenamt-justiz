@@ -24,6 +24,7 @@ on:
           - ehrenamt-justiz-backend
           - ehrenamt-justiz-eai
           - ehrenamt-justiz-aenderungsservice
+          - ehrenamt-justiz-api
 
 jobs:
   release-maven-artifact:
@@ -52,6 +53,7 @@ jobs:
           # GPG_PRIVATE_KEY: ${{ secrets.gpg_private_key }}
 
   release-maven-image:
+    if: ${{ inputs.module != 'ehrenamt-justiz-api' }}
     runs-on: ubuntu-latest
     needs: release-maven-artifact
     permissions:
