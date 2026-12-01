@@ -102,7 +102,7 @@
         <dependency>
             <groupId>de.muenchen.ehrenamt-justiz</groupId>
             <artifactId>ehrenamt-justiz-api</artifactId>
-            <version>0.0.5</version>
+            <version>7.0.0</version>
         </dependency>
 
         <!-- Kafka -->
