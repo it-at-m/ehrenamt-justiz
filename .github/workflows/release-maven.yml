@@ -53,7 +53,7 @@ jobs:
           # GPG_PRIVATE_KEY: ${{ secrets.gpg_private_key }}
 
   release-maven-image:
-    if: ${{ inputs.module != 'ehrenamt-justiz-api' }}
+    if: ${{ inputs.app-path != 'ehrenamt-justiz-api' }}
     runs-on: ubuntu-latest
     needs: release-maven-artifact
     permissions:
