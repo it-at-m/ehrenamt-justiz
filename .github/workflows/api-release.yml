@@ -61,4 +61,4 @@ jobs:
           tag_name: "${{ inputs.module }}_${{ github.event.inputs.release-version }}"
           draft: false
           prerelease: false
-          generate_release_notes: true
+          generate_release_notes: false
