@@ -142,6 +142,7 @@ public class RouteBuilder extends BasicRouteBuilder {
                 .routeId(buildRouteID(EP_SEND_TO_EWO_PERSONENINFO))
                 .removeHeaders("*", "om")
                 .setHeader(Exchange.HTTP_METHOD, constant("GET"))
+                .validate(simple("${header.om} regex '^\\d+$'"))  // OM nur positive Zahlen
                 .toD("{{api.producer.uri.personeninfo}}"+"${header.om}"+"{{api.producer.uri.personeninfoparameter}}").id(ID_PERSONENINFOCALL)
                 .convertBodyTo(String.class, "UTF-8")
                 .unmarshal().json(JsonLibrary.Jackson, PersonErweitert.class)
