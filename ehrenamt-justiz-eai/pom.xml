@@ -9,7 +9,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.1</version>
-        <!-- must match the chosen Camel version in properties -> camel-spring-boot-dependencies.version, see e.g. https://central.sonatype.com/artifact/org.apache.camel.springboot/camel-spring-boot/dependencies and search for 'spring-boot-starter' -->
+        <!-- must match the chosen Camel version in properties -> camel-spring-boot-bom.version, see e.g. https://central.sonatype.com/artifact/org.apache.camel.springboot/camel-spring-boot/dependencies and search for 'spring-boot-starter' -->
         <relativePath />
     </parent>
     <!-- ARTIFACTID muss auch in Properties file geaendert werden -->
@@ -49,7 +49,7 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
 
         <!-- Core Frameworks -->
-        <camel-spring-boot-dependencies.version>4.22.2</camel-spring-boot-dependencies.version>
+        <camel-spring-boot-bom.version>4.22.2</camel-spring-boot-bom.version>
 
         <!-- Linting & Formatting -->
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
@@ -76,11 +76,10 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Camel BOM -->
             <dependency>
                 <groupId>org.apache.camel.springboot</groupId>
-                <artifactId>camel-spring-boot-dependencies</artifactId>
-                <version>${camel-spring-boot-dependencies.version}</version>
+                <artifactId>camel-spring-boot-bom</artifactId>
+                <version>${camel-spring-boot-bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -91,7 +90,7 @@
         <dependency>
             <groupId>de.muenchen.ehrenamt-justiz</groupId>
             <artifactId>ehrenamt-justiz-api</artifactId>
-            <version>0.0.5</version>
+            <version>7.0.0</version>
         </dependency>
         <!-- Camel -->
         <dependency>
@@ -103,16 +102,16 @@
             <artifactId>camel-platform-http-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.camel</groupId>
-            <artifactId>camel-openapi-java</artifactId>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-openapi-java-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.camel</groupId>
-            <artifactId>camel-http</artifactId>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-http-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.camel</groupId>
-            <artifactId>camel-cxf-rest</artifactId>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-cxf-rest-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.camel.springboot</groupId>
@@ -185,6 +184,7 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
+            <version>33.8.0-jre</version>
         </dependency>
         <!-- Configuration Processor -->
         <dependency>
