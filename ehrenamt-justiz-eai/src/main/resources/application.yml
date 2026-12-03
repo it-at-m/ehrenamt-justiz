@@ -23,10 +23,10 @@ api:
   producer:
     uri:
       personeninfo: ${api.producer.host}/personen/2.0/rest/personErweitert/
-      personeninfoparameter: ?benutzerId=ehrju&authMethod=Basic&authUsername=${api.producer.user}&authPassword=RAW(${api.producer.password})&authenticationPreemptive=true&socketTimeout=${api.producer.timeout}
+      personeninfoparameter: ?benutzerId=ehrju&authMethod=Basic&authUsername=${api.producer.user}&authPassword=RAW(${api.producer.password})&authenticationPreemptive=true&httpClient.responseTimeout=${api.producer.timeout}
       personeninfoewosuche: ${api.producer.host}/personen/2.0/rest/personErweitert/search${api.producer.uri.personeninfoewosucheparameter}
-      personeninfoewosucheparameter: ?authMethod=Basic&authUsername=${api.producer.user}&authPassword=RAW(${api.producer.password})&authenticationPreemptive=true&socketTimeout=${api.producer.timeout}
-    timeout: 5000
+      personeninfoewosucheparameter: ?authMethod=Basic&authUsername=${api.producer.user}&authPassword=RAW(${api.producer.password})&authenticationPreemptive=true&httpClient.responseTimeout=${api.producer.timeout}
+    timeout: 30000
   auth:
     roles:
       BASIC: getPersoneninfo
