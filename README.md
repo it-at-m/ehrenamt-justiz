@@ -5,8 +5,8 @@
 [project-board]: https://github.com/orgs/it-at-m/projects/16
 [documentation]: https://refarch-templates.oss.muenchen.de/
 [itm-opensource]: https://opensource.muenchen.de/
-[license]: ../LICENSE
-[code-of-conduct]: ./CODE_OF_CONDUCT.md
+[license]: LICENSE
+[code-of-conduct]: CODE_OF_CONDUCT.md
 
 <!-- Project specific links -->
 [refarch-documentation]: https://refarch.oss.muenchen.de/
@@ -46,7 +46,7 @@ The templates are based on [Spring][spring-documentation] and [Vue.js][vuejs-doc
 ## System overview
 
 <p>
-    <img height="800" src="../docs/images/SystemOverviewEnglish.PNG"  alt="System overview"/>
+    <img height="800" src="docs/images/SystemOverviewEnglish.PNG"  alt="System overview"/>
 </p>
 
 ### Built With
@@ -125,7 +125,7 @@ podman compose --profile=backend --profile=frontend --profile=eai --profile=onli
 
 These containers are started:
 <p>
-    <img height="800" src="../docs/images/PodmanDesktopEhrenamtjustiz.png"  alt="Container Podman Desktop"/>
+    <img height="800" src="docs/images/PodmanDesktopEhrenamtjustiz.png"  alt="Container Podman Desktop"/>
 </p>
 
 
@@ -135,7 +135,7 @@ url: http://localhost:8083
 ```
 
 <p>
-    <img height="800" src="../docs/images/ApplicationEhrenamtjustiz.PNG"  alt="Container Podman Desktop"/>
+    <img height="800" src="docs/images/ApplicationEhrenamtjustiz.PNG"  alt="Container Podman Desktop"/>
 </p>
 
 #### Users
@@ -153,12 +153,12 @@ After starting the application for the first time, an active configuration must 
 
 ##### Create configuration
 <p>
-    <img height="800" src="../docs/images/AktiveKonfigurationAnlegen.PNG"  alt="Container Podman Desktop"/>
+    <img height="800" src="docs/images/AktiveKonfigurationAnlegen.PNG"  alt="Container Podman Desktop"/>
 </p>
 
 ##### Activate configuration
 <p>
-    <img height="500" src="../docs/images/KonfigurationAktivieren.PNG"  alt="Container Podman Desktop"/>
+    <img height="500" src="docs/images/KonfigurationAktivieren.PNG"  alt="Container Podman Desktop"/>
 </p>
 
 ### Start online application in browser
@@ -167,7 +167,7 @@ url: http://localhost:8083/public/online/
 ```
 
 <p>
-    <img height="1600" src="../docs/images/OnlineBewerbungSchoeffen.PNG"  alt="Container Podman Desktop"/>
+    <img height="1600" src="docs/images/OnlineBewerbungSchoeffen.PNG"  alt="Container Podman Desktop"/>
 </p>
 
 
@@ -178,13 +178,13 @@ url: http://localhost:8083/public/online/
 
 ### Build release of api
 
-1. Open action for api release: [API release](../.github/workflows/api-release.yml)
+1. Open action for api release: [API release](.github/workflows/api-release.yml)
 2. Click on "view runs"
 3. Click on "run workflow"
 4. Select branch, module to release (ehrenamtjustiz-api), release version (e.g. 1.0.0) and next version to use after release (e.g. 1.0.1-SNAPSHOT)
 5. Click on "Run workflow"
 
-![Build maven release](../docs/images/ApiRelease.png)
+![Build maven release](docs/images/ApiRelease.png)
 
 6. Check running action
 7. Releases saved in the [central Maven repository](https://central.sonatype.com/search?q=ehrenamt-justiz). Wait, wait and wait until it is there.
@@ -198,7 +198,7 @@ url: http://localhost:8083/public/online/
 4. Select branch, version to use when preparing a release (e.g. 0.0.4) and version to use for new local working copy (e.g. 0.0.5-SNAPSHOT) and Service-Name (ehrenamt-justiz-backend, ehrenamt-justiz-eai or ehrenamt-justiz-aenderungsservice)
 5. Click on "Run workflow"
   
-![Build maven release](../docs/images/MavenRelease.png)
+![Build maven release](docs/images/MavenRelease.png)
 
 6. Check running action
 7. Release can be found here: [Releases](https://github.com/it-at-m/ehrenamt-justiz/releases)
@@ -212,7 +212,7 @@ url: http://localhost:8083/public/online/
 4. Select branch, version increment type (patch, minor or major) and node service to release
 5. Click on "Run workflow"
 
-![Build npm release](../docs/images/NpmRelease.png)
+![Build npm release](docs/images/NpmRelease.png)
 
 6. Check running action
 7. Release can be found here: [Releases](https://github.com/it-at-m/ehrenamt-justiz/releases)
