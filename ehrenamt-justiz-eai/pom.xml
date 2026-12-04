@@ -9,7 +9,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.1</version>
-        <!-- must match the chosen Camel version in properties -> camel-spring-boot-dependencies.version, see e.g. https://central.sonatype.com/artifact/org.apache.camel.springboot/camel-spring-boot/dependencies and search for 'spring-boot-starter' -->
+        <!-- must match the chosen Camel version in properties -> camel-spring-boot-bom.version, see e.g. https://central.sonatype.com/artifact/org.apache.camel.springboot/camel-spring-boot/dependencies and search for 'spring-boot-starter' -->
         <relativePath />
     </parent>
     <!-- ARTIFACTID muss auch in Properties file geaendert werden -->
@@ -49,7 +49,7 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
 
         <!-- Core Frameworks -->
-        <camel-spring-boot-dependencies.version>4.22.2</camel-spring-boot-dependencies.version>
+        <camel-spring-boot-bom.version>4.22.2</camel-spring-boot-bom.version>
 
         <!-- Linting & Formatting -->
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
@@ -71,24 +71,15 @@
 
         <!-- Utility -->
         <refarch-tools.version>1.4.0</refarch-tools.version>
-        <cxf.version>4.2.4</cxf.version>
 
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- Camel BOM -->
             <dependency>
                 <groupId>org.apache.camel.springboot</groupId>
-                <artifactId>camel-spring-boot-dependencies</artifactId>
-                <version>${camel-spring-boot-dependencies.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.cxf</groupId>
-                <artifactId>cxf-bom</artifactId>
-                <version>${cxf.version}</version>
+                <artifactId>camel-spring-boot-bom</artifactId>
+                <version>${camel-spring-boot-bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -111,8 +102,16 @@
             <artifactId>camel-platform-http-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.camel</groupId>
-            <artifactId>camel-openapi-java</artifactId>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-openapi-java-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-http-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-cxf-rest-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.camel.springboot</groupId>
@@ -146,11 +145,6 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
@@ -176,14 +170,6 @@
             <version>2.15.0</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.camel</groupId>
-            <artifactId>camel-cxf-spring-soap</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.cxf</groupId>
-            <artifactId>cxf-rt-ws-security</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpcore</artifactId>
         </dependency>
@@ -196,16 +182,11 @@
             <artifactId>jaxb-impl</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.swagger.core.v3</groupId>
-            <artifactId>swagger-annotations</artifactId>
-            <version>2.2.56</version>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>33.8.0-jre</version>
         </dependency>
         <!-- Configuration Processor -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-            <optional>true</optional>
-        </dependency>
         <dependency>
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit</artifactId>
@@ -222,36 +203,30 @@
             </resource>
         </resources>
         <plugins>
+            <!-- openapi-codegen-plugin -->
             <plugin>
-                <groupId>org.apache.cxf</groupId>
-                <artifactId>cxf-codegen-plugin</artifactId>
-                <version>${cxf.version}</version>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.jvnet.jaxb</groupId>
-                        <artifactId>jaxb-plugins</artifactId>
-                        <version>4.0.16</version>
-                    </dependency>
-                </dependencies>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>7.17.0</version>
                 <executions>
                     <execution>
-                        <id>generate-sources-producer</id>
                         <goals>
-                            <goal>wsdl2java</goal>
+                            <goal>generate</goal>
                         </goals>
-                        <phase>generate-sources</phase>
                         <configuration>
-                            <sourceRoot>${basedir}/target/generated-sources/cxf-codegen-plugin</sourceRoot>
-                            <wsdlOptions>
-                                <wsdlOption>
-                                    <wsdl>${basedir}/src/main/resources/wsdl/ewoeai.wsdl</wsdl>
-                                    <extraargs>
-                                        <extraarg>-xjc-Xvalue-constructor</extraarg>
-                                        <extraarg>-impl</extraarg>
-                                        <extraarg>-verbose</extraarg>
-                                    </extraargs>
-                                </wsdlOption>
-                            </wsdlOptions>
+                            <configOptions>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <library>webclient</library>
+                            <inputSpec>${project.basedir}/src/main/resources/openapi/ewopersonen.json</inputSpec>
+                            <output>${project.build.directory}/generated-sources/openapi</output>
+                            <modelPackage>de.muenchen.ewo.generated</modelPackage>
+                            <generatorName>java</generatorName>
+                            <generateApiDocumentation>false</generateApiDocumentation>
+                            <generateApis>false</generateApis>
+                            <generateApiTests>false</generateApiTests>
+                            <generateModelTests>false</generateModelTests>
+                            <generateSupportingFiles>false</generateSupportingFiles>
                         </configuration>
                     </execution>
                 </executions>
@@ -358,6 +333,7 @@
                         </includes>
                         <excludes>
                             <exclude>src/main/java/de/muenchen/ehrenamtjustiz/eai/personeninfo/config/UserDetailsServiceImpl.java</exclude>
+                            <exclude>src/main/java/de/muenchen/ewo/generated/*</exclude>
                         </excludes>
                         <eclipse>
                             <file>itm-java-codeformat/java_codestyle_formatter.xml</file>
@@ -399,6 +375,9 @@
                     <printFailingErrors>true</printFailingErrors>
                     <linkXRef>false</linkXRef>
                     <includeTests>true</includeTests>
+                    <excludes>
+                        <exclude>**/generated/*.java</exclude>
+                    </excludes>
                     <excludeRoots>
                         <excludeRoot>target/generated-sources</excludeRoot>
                         <excludeRoot>target/generated-test-sources</excludeRoot>

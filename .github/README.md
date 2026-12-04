@@ -89,8 +89,9 @@ Details can be found in the documentation here:
   eai:
    ...
     environment:
-      - PRODUCER_USER=
-      - PRODUCER_PASSWORD=
+      - API_PRODUCER_USER=
+      - API_PRODUCER_PASSWORD=
+      - API_PRODUCER_HOST=
 ```
 
 ### Manual work for starting the EJ change service 
@@ -192,7 +193,7 @@ url: http://localhost:8083/public/online/
 
 ### Build release of backend, eai and aenderungsservice
 
-1. Open action for maven release: [Maven release workflow](../.github/workflows/maven-release.yml)
+1. Open action for maven release: [Maven release workflow](../.github/workflows/release-maven.yml)
 2. Click on "view runs"
 3. Click on "run workflow"
 4. Select branch, version to use when preparing a release (e.g. 0.0.4) and version to use for new local working copy (e.g. 0.0.5-SNAPSHOT) and Service-Name (ehrenamt-justiz-backend, ehrenamt-justiz-eai or ehrenamt-justiz-aenderungsservice)
@@ -206,7 +207,7 @@ url: http://localhost:8083/public/online/
 
 ### Build release of frontend und online
 
-1. Open action for npm release: [npm release workflow](../.github/workflows/npm-release.yml)
+1. Open action for npm release: [npm release workflow](../.github/workflows/release-npm.yml)
 2. Click on "view runs"
 3. Click on "run workflow"
 4. Select branch, version increment type (patch, minor or major) and node service to release
