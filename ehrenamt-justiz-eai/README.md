@@ -52,7 +52,7 @@ Some important Configuration of this EAI in application-[profile].yml:
 | api.producer.user | User for authentication on residents' registration system. In a podman environment, this user must be defined in docker-compose.yml in the environment variable “API_PRODUCER_USER”.            |  |
 | api.producer.password | Password for authentication on residents' registration system. In a podman environment, this password must be defined in docker-compose.yml in the environment variable “API_PRODUCER_PASSWORD”. |  |
 | api.producer.host | Host for calling  residents' registration system. In a podman environment, this password must be defined in docker-compose.yml in the environment variable “API_PRODUCER_HOST”.| http://localhost:8094 |
-| api.producer.timeout | Set response timeout in milliseconds for calling  residents' registration system                                                                                            | 10000 |
+| api.producer.timeout | Set response timeout in milliseconds for calling residents' registration system                                                                                            | 10000 |
 | api.auth.users.username | User for authentication on this EAI                                                                                                                                                                  |  |
 | api.auth.users.password | Password for authentication on this EAI                                                                                                                                                              |  |
 
