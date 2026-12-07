@@ -182,7 +182,7 @@ services:
   backend:
     profiles:
       - backend
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-backend:dev@sha256:5b72e96fb6a9b8f3502c0146ddde8753d6a49abe706e6bf1cf4206db8ab011f1
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-backend:dev@sha256:1a5dc62117a2b73e80bd58ee570fa237defbba879e2bfe4dc3721725cba070ab
     environment:
       SPRING_PROFILES_ACTIVE: docker,keycloak-permissions
     ports:
@@ -201,7 +201,7 @@ services:
   frontend:
     profiles:
       - frontend
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-frontend:dev@sha256:990f89bcc23cb714ee0c464711828681979ef2c486b91e9f997af068fb52f2a6
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-frontend:dev@sha256:7029899dab3c40ec607bf2c7e2a2b41b3f34908e1165c484e5ab09968444d4eb
     ports:
       - "8081:8080"
     networks:
@@ -214,7 +214,7 @@ services:
   online:
     profiles:
       - online
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-online:dev@sha256:141092194d900b62238793dde3442a4722891dce5ead9ee9f6d27b5292e41319
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-online:dev@sha256:dd4e6b7e67db573bf0256ee6e9461a5679b797adfc49269109ecd85758929247
     ports:
       - "8082:8080"
     networks:
@@ -229,7 +229,7 @@ services:
   eai:
     profiles:
       - eai
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-eai:dev@sha256:67eed37eefe8da1f1846015d8a2c3839c714c8a93161945b7f8619583d248d1a
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-eai:dev@sha256:75c1c2c7308605a6c656ca0134757fe04916f8a26148a34760399742408a6305
     volumes:
       - ../ehrenamt-justiz-eai/entrypoint.sh:/usr/local/bin/entrypoint.sh:rwx
     entrypoint: ["/usr/local/bin/entrypoint.sh"]
@@ -251,7 +251,7 @@ services:
   aenderungsservice:
     profiles:
       - aenderungsservice
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-aenderungsservice:dev@sha256:972180399b783822b17f81cb94176e8ecfcadfc686587ff8ac87c1885dff3fa5
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-aenderungsservice:dev@sha256:451154d8024fdf29a36d68c1684bf1ed09f62058731bbd29b90ccc752723b043
     volumes:
       - ../ehrenamt-justiz-aenderungsservice/src/main/resources/truststore.jks:/etc/ssl/truststore.jks
       - ../ehrenamt-justiz-aenderungsservice/src/main/resources/kafka-auth-keystore.jks:/etc/ssl/kafka-auth-keystore.jks
