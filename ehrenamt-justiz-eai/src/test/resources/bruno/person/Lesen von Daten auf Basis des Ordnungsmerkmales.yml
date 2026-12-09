@@ -1,0 +1,136 @@
+info:
+  name: Lesen von Daten auf Basis des Ordnungsmerkmales
+  type: http
+  seq: 1
+  tags:
+    - person
+
+http:
+  method: GET
+  url: "{{baseUrl}}/person/:om"
+  params:
+    - name: benutzerId
+      value: ""
+      type: query
+      description: BenutzerId des anfragenden Benutzer
+    - name: om
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Output type
+    request:
+      url: "{{baseUrl}}/person/:om"
+      method: GET
+      params:
+        - name: benutzerId
+          value: ""
+          type: query
+          description: BenutzerId des anfragenden Benutzer
+        - name: om
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json;charset=UTF-8
+      body:
+        type: text
+        data: |-
+          {
+            "auskunftssperre": "",
+            "ordnungsmerkmal": "",
+            "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+            "geburtsdaten": {
+              "datum": {
+                "datum": ""
+              },
+              "ort": "",
+              "staat": ""
+            },
+            "geschlecht": "",
+            "sterbedaten": {
+              "datum": "",
+              "ort": ""
+            },
+            "familienstanddaten": {
+              "familienstand": "",
+              "datum": ""
+            },
+            "namen": {
+              "vornamen": [
+                {
+                  "vorname": "",
+                  "rufname": false
+                }
+              ],
+              "familienname": {
+                "name": "",
+                "namensbestandteil": "",
+                "unstrukturierteSchreibweise": ""
+              },
+              "geburtsname": {
+                "name": "",
+                "namensbestandteil": "",
+                "unstrukturierteSchreibweise": ""
+              },
+              "ehename": {
+                "name": "",
+                "namensbestandteil": "",
+                "unstrukturierteSchreibweise": ""
+              },
+              "familiennameNachPass": {
+                "name": "",
+                "namensbestandteil": "",
+                "unstrukturierteSchreibweise": ""
+              },
+              "ordensname": "",
+              "kuenstlername": "",
+              "doktorgrad": ""
+            },
+            "melderegisterAnschrift": {
+              "gemeindeschluessel": "",
+              "hausnummer": "",
+              "buchstabeHausnummer": "",
+              "teilnummerHausnummer": "",
+              "ort": "",
+              "ortsteil": "",
+              "postleitzahl": "",
+              "stockwerk": "",
+              "appartmentnummer": "",
+              "strasse": "",
+              "wohnungsgeber": "",
+              "zusatz": "",
+              "staat": "",
+              "anschriftUnbekannt": false,
+              "sperrvermerk": false
+            },
+            "sprengstoffrechtlicheErlaubnis": {
+              "angelegtAm": ""
+            },
+            "waffenrechtlicheErlaubnis": {
+              "angelegtAm": ""
+            },
+            "waffenbesitzVerbot": {
+              "angelegtAm": "",
+              "behoerde": "",
+              "aktenzeichen": ""
+            },
+            "staatsangehoerigkeiten": [
+              {
+                "schluessel": "",
+                "text": ""
+              }
+            ]
+          }

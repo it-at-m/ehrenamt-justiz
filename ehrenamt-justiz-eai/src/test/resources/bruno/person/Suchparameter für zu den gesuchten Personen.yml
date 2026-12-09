@@ -1,0 +1,176 @@
+info:
+  name: Suchparameter für zu den gesuchten Personen
+  type: http
+  seq: 2
+  tags:
+    - person
+
+http:
+  method: POST
+  url: "{{baseUrl}}/person/search"
+  body:
+    type: json
+    data: |-
+      {
+        "benutzer": {
+          "benutzerId": ""
+        },
+        "suchkriterien": {
+          "datensatzstatus": "AKTUELL",
+          "familienname": "",
+          "geburtsdatum": {
+            "datum": ""
+          },
+          "geschlecht": "",
+          "vorname": "",
+          "buchstabeVon": "",
+          "buchstabeBis": "",
+          "hausnummerVon": "",
+          "hausnummerBis": "",
+          "strassenschluessel": "",
+          "teilnummerVon": "",
+          "teilnummerBis": "",
+          "wohnort": "",
+          "postleitzahl": ""
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Output type
+    request:
+      url: "{{baseUrl}}/person/search"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "benutzer": {
+              "benutzerId": ""
+            },
+            "suchkriterien": {
+              "datensatzstatus": "AKTUELL",
+              "familienname": "",
+              "geburtsdatum": {
+                "datum": ""
+              },
+              "geschlecht": "",
+              "vorname": "",
+              "buchstabeVon": "",
+              "buchstabeBis": "",
+              "hausnummerVon": "",
+              "hausnummerBis": "",
+              "strassenschluessel": "",
+              "teilnummerVon": "",
+              "teilnummerBis": "",
+              "wohnort": "",
+              "postleitzahl": ""
+            }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json;charset=UTF-8
+      body:
+        type: text
+        data: |-
+          {
+            "personen": [
+              {
+                "auskunftssperre": "",
+                "ordnungsmerkmal": "",
+                "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+                "geburtsdaten": {
+                  "datum": {
+                    "datum": ""
+                  },
+                  "ort": "",
+                  "staat": ""
+                },
+                "geschlecht": "",
+                "sterbedaten": {
+                  "datum": "",
+                  "ort": ""
+                },
+                "familienstanddaten": {
+                  "familienstand": "",
+                  "datum": ""
+                },
+                "namen": {
+                  "vornamen": [
+                    {
+                      "vorname": "",
+                      "rufname": false
+                    }
+                  ],
+                  "familienname": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "geburtsname": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "ehename": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "familiennameNachPass": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "ordensname": "",
+                  "kuenstlername": "",
+                  "doktorgrad": ""
+                },
+                "melderegisterAnschrift": {
+                  "gemeindeschluessel": "",
+                  "hausnummer": "",
+                  "buchstabeHausnummer": "",
+                  "teilnummerHausnummer": "",
+                  "ort": "",
+                  "ortsteil": "",
+                  "postleitzahl": "",
+                  "stockwerk": "",
+                  "appartmentnummer": "",
+                  "strasse": "",
+                  "wohnungsgeber": "",
+                  "zusatz": "",
+                  "staat": "",
+                  "anschriftUnbekannt": false,
+                  "sperrvermerk": false
+                },
+                "sprengstoffrechtlicheErlaubnis": {
+                  "angelegtAm": ""
+                },
+                "waffenrechtlicheErlaubnis": {
+                  "angelegtAm": ""
+                },
+                "waffenbesitzVerbot": {
+                  "angelegtAm": "",
+                  "behoerde": "",
+                  "aktenzeichen": ""
+                },
+                "staatsangehoerigkeiten": [
+                  {
+                    "schluessel": "",
+                    "text": ""
+                  }
+                ]
+              }
+            ]
+          }

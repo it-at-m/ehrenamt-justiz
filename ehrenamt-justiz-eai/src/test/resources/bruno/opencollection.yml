@@ -1,0 +1,28 @@
+opencollection: 1.0.0
+
+info:
+  name: EWO EAI Rest
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    openapi:
+      - sourceUrl: ../../../develop/ewo-rest/ehrenamt-justiz-eai-rest/ehrenamt-justiz-eai/src/main/resources/openapi/ewopersonen.json
+        groupBy: tags
+        lastSyncDate: 2026-11-03T10:45:10.770Z
+        specHash: 6b08fc64193345369dbdc574fca5937b
+        autoCheck: true
+        autoCheckInterval: 5
