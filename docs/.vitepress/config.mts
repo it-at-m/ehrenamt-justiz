@@ -1,8 +1,7 @@
 import { defineConfig } from "vitepress";
-import { withMermaid } from "vitepress-plugin-mermaid";
 
 // https://vitepress.dev/reference/site-config
-const vitepressConfig = defineConfig({
+export default defineConfig({
   base: "/ehrenamt-justiz/", // needs to be changed if delivered via sub path (e.g. "/docs/" for example.com/docs)
   title: "Ehrenamt-Justiz",
   description: "Documentation for the Ehrenamt-Justiz",
@@ -60,12 +59,4 @@ const vitepressConfig = defineConfig({
       lazyLoading: true,
     },
   },
-  // see https://github.com/emersonbottero/vitepress-plugin-mermaid/issues/98 and https://github.com/vitejs/devtools/pull/567
-  vite: {
-    optimizeDeps: {
-      include: ["fastdom", "fastdom/extensions/fastdom-promised.js"],
-    },
-  },
 });
-
-export default withMermaid(vitepressConfig);
