@@ -3,12 +3,12 @@
     <template #nav-bar-content-after>
       <div class="logo">
         <a
-            href="https://www.muenchen.de/"
-            target="_blank"
+          href="https://www.muenchen.de/"
+          target="_blank"
         >
           <img
-              src="https://assets.muenchen.de/logos/lhm/logo-lhm-muenchen.svg"
-              alt="Logo Landeshauptstadt München"
+            src="https://assets.muenchen.de/logos/lhm/logo-lhm-muenchen.svg"
+            alt="Logo Landeshauptstadt München"
           />
         </a>
       </div>
@@ -55,10 +55,10 @@ const initMermaid = () => {
 onMounted(initMermaid);
 
 watch(
-    () => isDark.value,
-    () => {
-      initMermaid();
-    }
+  () => isDark.value,
+  () => {
+    initMermaid();
+  }
 );
 </script>
 
