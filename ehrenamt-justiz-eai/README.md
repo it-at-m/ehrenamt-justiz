@@ -74,6 +74,14 @@ Mock EWO endpoint: When running the EAI locally, you can use the mock EWO endpoi
 
 ![SoapUI mock endpoint example](../docs/images/SoapUI_Mock.PNG)
 
+## Bruno
+
+Bruno is an Open-Source API Client for testing Rest (https://www.usebruno.com/). In the ../src/test/resources/bruno folder, you will find the files 
+that you can open in Bruno. You can then access the EWO interface directly (not the Ehrju-EAI). 
+Before accessing the interfaces, you must first configure the authentication settings for the EWO interface.
+
+![Bruno example](../docs/images/Bruno.PNG)
+
 ## Start EAI
 Change to the folder "ehrenamt-justiz-eai" and call the following scripts depending on your operating system
 

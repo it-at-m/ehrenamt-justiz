@@ -1,0 +1,493 @@
+info:
+  name: Prod Suchparameter für zu den gesuchten Personen (POST)
+  type: http
+  seq: 3
+  tags:
+    - personErweitert
+
+http:
+  method: POST
+  url: https://micro-ewo-apigateway-ewo-eai.muenchen.de:8443/personen/2.0/rest/personErweitert/search
+  body:
+    type: json
+    data: |-
+      {
+        "benutzer": {
+          "benutzerId": "owiEAI"
+        },
+        "suchkriterien": {
+          "datensatzstatus": "AKTUELL",
+          "familienname": "Junker Villaschi",
+          "geburtsdatum": {
+            "datum": "1986-02-26"
+          },
+          "geschlecht": "",
+          "vorname": "Marc Tino",
+          "buchstabeVon": "",
+          "buchstabeBis": "",
+          "hausnummerVon": "",
+          "hausnummerBis": "",
+          "strassenschluessel": "",
+          "teilnummerVon": "",
+          "teilnummerBis": "",
+          "wohnort": "",
+          "postleitzahl": "",
+          "ordnungsmerkmal": ""
+        }
+      }
+  auth:
+    type: basic
+    username:
+    password:
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Output type
+    request:
+      url: "{{baseUrl}}/personErweitert/search"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "benutzer": {
+              "benutzerId": ""
+            },
+            "suchkriterien": {
+              "datensatzstatus": "AKTUELL",
+              "familienname": "",
+              "geburtsdatum": {
+                "datum": ""
+              },
+              "geschlecht": "",
+              "vorname": "",
+              "buchstabeVon": "",
+              "buchstabeBis": "",
+              "hausnummerVon": "",
+              "hausnummerBis": "",
+              "strassenschluessel": "",
+              "teilnummerVon": "",
+              "teilnummerBis": "",
+              "wohnort": "",
+              "postleitzahl": "",
+              "ordnungsmerkmal": ""
+            }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json;charset=UTF-8
+      body:
+        type: text
+        data: |-
+          {
+            "personen": [
+              {
+                "auskunftssperre": "",
+                "ordnungsmerkmal": "",
+                "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+                "geburtsdaten": {
+                  "datum": {
+                    "datum": ""
+                  },
+                  "ort": "",
+                  "staat": ""
+                },
+                "geschlecht": "",
+                "sterbedaten": {
+                  "datum": "",
+                  "ort": ""
+                },
+                "familienstanddaten": {
+                  "familienstand": "",
+                  "datum": ""
+                },
+                "namen": {
+                  "vornamen": [
+                    {
+                      "vorname": "",
+                      "rufname": false
+                    }
+                  ],
+                  "familienname": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "geburtsname": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "ehename": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "familiennameNachPass": {
+                    "name": "",
+                    "namensbestandteil": "",
+                    "unstrukturierteSchreibweise": ""
+                  },
+                  "ordensname": "",
+                  "kuenstlername": "",
+                  "doktorgrad": ""
+                },
+                "doktorgradNachweis": "",
+                "sperren": [
+                  {
+                    "frist": "",
+                    "grund": ""
+                  }
+                ],
+                "religion": "",
+                "wahldaten": {
+                  "wvzEintrag": {
+                    "gebietskoerperschaft": "",
+                    "staat": ""
+                  },
+                  "ausschluesse": [
+                    {
+                      "grund": "",
+                      "behoerde": "",
+                      "aktenzeichen": "",
+                      "wahlauschlussBis": ""
+                    }
+                  ]
+                },
+                "zuzugsdaten": {
+                  "zuzugEu": "",
+                  "zuzugSamtgemeinde": "",
+                  "zuzugOrtsteil": "",
+                  "zuzugBund": "",
+                  "zuzugLand": "",
+                  "zuzugRegierungsbezirk": "",
+                  "zuzugKreis": "",
+                  "zuzugGemeinde": "",
+                  "mitHauptwohnungGemeldetSeit": ""
+                },
+                "wohnungen": [
+                  {
+                    "melderegisterAnschrift": {
+                      "gemeindeschluessel": "",
+                      "hausnummer": "",
+                      "buchstabeHausnummer": "",
+                      "teilnummerHausnummer": "",
+                      "ort": "",
+                      "ortsteil": "",
+                      "postleitzahl": "",
+                      "stockwerk": "",
+                      "appartmentnummer": "",
+                      "strasse": "",
+                      "wohnungsgeber": "",
+                      "zusatz": "",
+                      "staat": "",
+                      "anschriftUnbekannt": false,
+                      "sperrvermerk": false,
+                      "strassenschluessel": ""
+                    },
+                    "einzug": "",
+                    "auszug": {
+                      "jahr": "",
+                      "jahrMonat": "",
+                      "datum": ""
+                    },
+                    "statuswechsel": "",
+                    "meldungStatuswechsel": {
+                      "art": "PERSOENLICHE_MELDUNG",
+                      "datum": ""
+                    },
+                    "meldungEinzug": {
+                      "art": "PERSOENLICHE_MELDUNG",
+                      "datum": ""
+                    },
+                    "meldungAuszug": {
+                      "art": "PERSOENLICHE_MELDUNG",
+                      "datum": ""
+                    },
+                    "innerhalb": false,
+                    "belegGebunden": false,
+                    "gefoerdert": false,
+                    "scheinadresse": false,
+                    "_type": ""
+                  }
+                ],
+                "passdaten": [
+                  {
+                    "art": "",
+                    "serienummer": "",
+                    "geschlecht": "",
+                    "ausstellendeBehoerde": "",
+                    "ausstellungsdatum": "",
+                    "ablaufdatum": ""
+                  }
+                ],
+                "partner": {
+                  "namen": {
+                    "vornamen": [
+                      {
+                        "vorname": "",
+                        "rufname": false
+                      }
+                    ],
+                    "familienname": {
+                      "name": "",
+                      "namensbestandteil": "",
+                      "unstrukturierteSchreibweise": ""
+                    },
+                    "geburtsname": {
+                      "name": "",
+                      "namensbestandteil": "",
+                      "unstrukturierteSchreibweise": ""
+                    },
+                    "ehename": {
+                      "name": "",
+                      "namensbestandteil": "",
+                      "unstrukturierteSchreibweise": ""
+                    },
+                    "familiennameNachPass": {
+                      "name": "",
+                      "namensbestandteil": "",
+                      "unstrukturierteSchreibweise": ""
+                    },
+                    "ordensname": "",
+                    "kuenstlername": "",
+                    "doktorgrad": ""
+                  },
+                  "art": "VH",
+                  "ordnungsmerkmal": "",
+                  "sperren": [
+                    {
+                      "frist": "",
+                      "grund": ""
+                    }
+                  ],
+                  "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+                  "geburtsdatum": {
+                    "datum": ""
+                  },
+                  "geschlecht": "",
+                  "anschrift": {
+                    "gemeindeschluessel": "",
+                    "hausnummer": "",
+                    "buchstabeHausnummer": "",
+                    "teilnummerHausnummer": "",
+                    "ort": "",
+                    "ortsteil": "",
+                    "postleitzahl": "",
+                    "stockwerk": "",
+                    "appartmentnummer": "",
+                    "strasse": "",
+                    "wohnungsgeber": "",
+                    "zusatz": "",
+                    "staat": "",
+                    "anschriftUnbekannt": false,
+                    "sperrvermerk": false,
+                    "strassenschluessel": ""
+                  },
+                  "sterbedaten": {
+                    "datum": "",
+                    "ort": ""
+                  }
+                },
+                "kinder": [
+                  {
+                    "namen": {
+                      "vornamen": [
+                        {
+                          "vorname": "",
+                          "rufname": false
+                        }
+                      ],
+                      "familienname": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "geburtsname": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "ehename": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "familiennameNachPass": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "ordensname": "",
+                      "kuenstlername": "",
+                      "doktorgrad": ""
+                    },
+                    "ordnungsmerkmal": "",
+                    "sperren": [
+                      {
+                        "frist": "",
+                        "grund": ""
+                      }
+                    ],
+                    "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+                    "geburtsdatum": {
+                      "datum": ""
+                    },
+                    "sterbedaten": {
+                      "datum": "",
+                      "ort": ""
+                    },
+                    "geschlecht": ""
+                  }
+                ],
+                "vertreter": [
+                  {
+                    "ordnungsmerkmal": "",
+                    "personstatus": "AKTUELLER_FESTER_EINWOHNER",
+                    "namen": {
+                      "vornamen": [
+                        {
+                          "vorname": "",
+                          "rufname": false
+                        }
+                      ],
+                      "familienname": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "geburtsname": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "ehename": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "familiennameNachPass": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "ordensname": "",
+                      "kuenstlername": "",
+                      "doktorgrad": ""
+                    },
+                    "art": "",
+                    "geburtsdatum": {
+                      "datum": ""
+                    },
+                    "geschlecht": "",
+                    "sterbedaten": {
+                      "datum": "",
+                      "ort": ""
+                    },
+                    "endeVertretung": "",
+                    "sperren": [
+                      {
+                        "frist": "",
+                        "grund": ""
+                      }
+                    ],
+                    "anschrift": {
+                      "gemeindeschluessel": "",
+                      "hausnummer": "",
+                      "buchstabeHausnummer": "",
+                      "teilnummerHausnummer": "",
+                      "ort": "",
+                      "ortsteil": "",
+                      "postleitzahl": "",
+                      "stockwerk": "",
+                      "appartmentnummer": "",
+                      "strasse": "",
+                      "wohnungsgeber": "",
+                      "zusatz": "",
+                      "staat": "",
+                      "anschriftUnbekannt": false,
+                      "sperrvermerk": false,
+                      "strassenschluessel": ""
+                    },
+                    "bezeichnungJuristischePerson": "",
+                    "natuerlichePerson": false
+                  }
+                ],
+                "fruehereNamen": {
+                  "fruehererFamilienname": [
+                    {
+                      "familienname": {
+                        "name": "",
+                        "namensbestandteil": "",
+                        "unstrukturierteSchreibweise": ""
+                      },
+                      "aenderungsdatum": ""
+                    }
+                  ],
+                  "fruehererVorname": [
+                    {
+                      "vorname": [
+                        {
+                          "vorname": "",
+                          "rufname": false
+                        }
+                      ],
+                      "aenderungsdatum": ""
+                    }
+                  ]
+                },
+                "waffenrechtlicheErlaubnisErweitert": [
+                  {
+                    "angelegtAm": "",
+                    "behoerde": "",
+                    "aktenzeichen": ""
+                  }
+                ],
+                "sprengstoffrechtlicheErlaubnisErweitert": [
+                  {
+                    "angelegtAm": "",
+                    "behoerde": "",
+                    "aktenzeichen": ""
+                  }
+                ],
+                "waffenbesitzVerbot": [
+                  {
+                    "angelegtAm": "",
+                    "behoerde": "",
+                    "aktenzeichen": ""
+                  }
+                ],
+                "verlustDeutscheStaatsangehoerigkeit": "",
+                "optionsDeutscherDaten": {
+                  "befristungBis": ""
+                },
+                "artStaatsangehoerigkeit": "",
+                "frueheresOm": "",
+                "zukuenftigesOm": "",
+                "staatsangehoerigkeiten": [
+                  {
+                    "schluessel": "",
+                    "text": "",
+                    "art": "",
+                    "nachweisdaten": {
+                      "datum": "",
+                      "aktenzeichen": "",
+                      "behoerde": ""
+                    },
+                    "nichtEuBuerger": false,
+                    "staatEuMitglied": false
+                  }
+                ]
+              }
+            ]
+          }
