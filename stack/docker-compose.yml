@@ -182,7 +182,7 @@ services:
   backend:
     profiles:
       - backend
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-backend:dev@sha256:1a5dc62117a2b73e80bd58ee570fa237defbba879e2bfe4dc3721725cba070ab
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-backend:dev@sha256:30bfde823643ca243b13ccbca2ebb4976c950317146f3f55af6d9d5d690e2ca6
     environment:
       SPRING_PROFILES_ACTIVE: docker,keycloak-permissions
     ports:
