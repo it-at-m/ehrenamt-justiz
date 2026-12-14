@@ -201,7 +201,7 @@ services:
   frontend:
     profiles:
       - frontend
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-frontend:dev@sha256:7029899dab3c40ec607bf2c7e2a2b41b3f34908e1165c484e5ab09968444d4eb
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-frontend:dev@sha256:efe8741ae27691e4d77870888ea73b9b69d20e13ba16db950660b4ccd15540c7
     ports:
       - "8081:8080"
     networks:
