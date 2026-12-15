@@ -1,26 +1,5 @@
----
-# https://vitepress.dev/reference/default-theme-home-page
-layout: home
 
-hero:
-  name: "Ehrenamt-Justiz"
-  text: "Starter files for Vitepress-based documentation"
-  tagline: "This is the default template for writing documentation in RefArch applications"
-  actions:
-    - theme: brand
-      text: Example
-      link: /example
-    - theme: alt
-      text: ⤴ External link
-      link: https://refarch.oss.muenchen.de
-features:
-  - icon: 1️⃣
-    title: Title 1
-    details: Add some interesting information here
-  - icon: 2️⃣
-    title: Title 2
-    details: Add some interesting information here
-  - icon: 3️⃣
-    title: Title 3
-    details: Add some interesting information here
----
+
+Es wurde beschlossen, die Altsystemanwendung „Schöffenverwaltung“, die bis 2024 von der Bezirksverwaltungsabteilung genutzt wurde, durch eine MAKE-Anwendung auf Basis der it@M-Referenzarchitektur zu ersetzen. Dabei wird der Anforderung Rechnung getragen, dass die Fachabläufe die Bewerbung für das Amt als Schöffen und Ehrenrichter am Verwaltungsgericht ohne Änderungsantrag unterstützen können. Diese neue Anwendung wird als „Ehrenamtjustiz“ bezeichnet.
+
+Die Anwendung „Ehrenamtjustiz“ unterstützt die Sachbearbeiterin in der Bezirksverwaltungsabteilung bei der Erfassung und Verwaltung von Bewerbern, der Klärung von Unstimmigkeiten in den Meldedaten sowie der Erstellung der Vorschlagsliste für Laienrichter und Ehrenrichter am Verwaltungsgericht. Bürger können sich zudem online als Beisitzer bewerben.
