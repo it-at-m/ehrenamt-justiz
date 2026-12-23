@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import { defineConfig, mergeConfig, configDefaults } from "vitest/config";
+import { configDefaults, defineConfig, mergeConfig } from "vitest/config";
 
 import viteConfig from "./vite.config.ts";
 
@@ -17,7 +17,7 @@ export default defineConfig((configEnv) =>
           },
         },
         fsModuleCache: true,
-        exclude: [...configDefaults.exclude, 'test/e2e/**'],
+        exclude: [...configDefaults.exclude, "test/e2e/**"],
       },
     })
   )
