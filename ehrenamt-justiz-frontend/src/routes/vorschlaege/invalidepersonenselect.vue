@@ -6,13 +6,13 @@
       }}</v-card-title>
       <v-card-text> {{ t("routes.invalidepersonenselect.text") }}</v-card-text>
       <v-data-table
-        :items="invalidePersonen"
-        :headers="headers"
-        :multi-sort="true"
         class="elevation-1"
+        :headers="headers"
+        :items="invalidePersonen"
         :items-per-page-text="
           t('routes.invalidepersonenselect.table.itemsPerPageText')
         "
+        :multi-sort="true"
       >
         <template #item="{ internalItem }">
           <tr>
@@ -33,8 +33,8 @@
         >
         <v-btn
           class="bg-accent"
-          :loading="vorschlagsListeAnimationAktiv"
           data-test="invalidepersonenselect-validierungumgehen-button"
+          :loading="vorschlagsListeAnimationAktiv"
           @click="invalidePersonenSelect"
         >
           {{ t("routes.invalidepersonenselect.buttons.validierungUmgehen") }}

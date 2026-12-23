@@ -6,10 +6,10 @@
       }}</v-card-title>
       <v-card-text>{{ t("routes.ewobuergerselect.text") }}</v-card-text>
       <v-data-table
-        :items="eWOBuergerData"
-        :headers="headers"
-        multi-sort
         class="elevation-1"
+        :headers="headers"
+        :items="eWOBuergerData"
+        multi-sort
         :row-props="getRowProps"
       >
         <template #[`item.actions`]="{ internalItem }">
@@ -51,8 +51,8 @@
       <v-card-actions>
         <v-spacer />
         <v-btn
-          variant="outlined"
           data-test="ewobuergerselect-abbrechen-button"
+          variant="outlined"
           @click="cancelBuergerSelect"
         >
           {{ t("routes.ewobuergerselect.buttons.abbrechen") }}

@@ -94,26 +94,26 @@
         <div class="d-flex flex-column ga-2">
           <v-btn
             color="action"
+            data-test="getstarted-datenHerunterladen-button"
             :disabled="
               !user ||
               !user.authorities.includes(
                 'READ_EHRENAMTJUSTIZDATEN_AUSKUNFTSSPERRE'
               )
             "
-            data-test="getstarted-datenHerunterladen-button"
             @click="datenHerunterladen"
             >{{ t("routes.getstartedview.buttons.datenHerunterladen") }}
           </v-btn>
 
           <v-btn
             color="action"
+            data-test="getstarted-alsbenachrichtigtmarkieren-button"
             :disabled="
               !user ||
               !user.authorities.includes(
                 'READ_EHRENAMTJUSTIZDATEN_AUSKUNFTSSPERRE'
               )
             "
-            data-test="getstarted-alsbenachrichtigtmarkieren-button"
             @click="alsBenachrichtigtMarkierenBestaetigen"
             >{{ t("routes.getstartedview.buttons.alsBenachrichtigtMarkieren") }}
           </v-btn>
@@ -122,8 +122,8 @@
     </v-row>
     <yes-no-dialog
       v-model="yesNoDialogVisible"
-      :dialogtitle="t('routes.getstartedview.yesNoDialog.dialogtitle')"
       :dialogtext="t('routes.getstartedview.yesNoDialog.dialogtext')"
+      :dialogtitle="t('routes.getstartedview.yesNoDialog.dialogtitle')"
       :is-animation="benachrichtigtMarkierenAnimationAktiv"
       @no="alsBenachrichtigtMarkierenNo"
       @yes="alsBenachrichtigtMarkierenYes"

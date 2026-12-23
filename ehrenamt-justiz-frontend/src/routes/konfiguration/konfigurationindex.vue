@@ -11,11 +11,11 @@
             <v-btn
               v-if="AuthService.checkAuth('WRITE_KONFIGURATION', t)"
               id="create-konfiguration"
-              location="bottom right"
-              fixed
               color="accent"
-              :to="{ path: '/konfiguration/konfigurationcreate' }"
               data-test="konfigurationindex-configurationcreate-button"
+              fixed
+              location="bottom right"
+              :to="{ path: '/konfiguration/konfigurationcreate' }"
             >
               {{ t("routes.konfigurationindex.createKonfiguration") }}
             </v-btn>

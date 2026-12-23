@@ -2,47 +2,47 @@
   <v-navigation-drawer v-model="showDrawer">
     <v-list>
       <v-list-item
-        :to="{ name: '/getstarted' }"
         :title="t('app.navigation.getStarted')"
+        :to="{ name: '/getstarted' }"
       />
       <v-list-item
-        :to="{ name: '/ewobuerger/ewobuergercreate' }"
         :disabled="
           !user ||
           !user.authorities.includes('READ_EWOBUERGER') ||
           !globalSettingsStore.getKonfiguration
         "
         :title="t('app.navigation.bewerbungErstellen')"
+        :to="{ name: '/ewobuerger/ewobuergercreate' }"
       />
       <v-list-item
-        :to="{ name: '/bewerbungen/bewerbungenindex' }"
         :disabled="
           !user ||
           !user.authorities.includes('READ_EHRENAMTJUSTIZDATEN') ||
           !globalSettingsStore.getKonfiguration
         "
         :title="t('app.navigation.bewerbungen')"
+        :to="{ name: '/bewerbungen/bewerbungenindex' }"
       />
       <v-list-item
-        :to="{ name: '/konflikte/konflikteindex' }"
         :disabled="
           !user ||
           !user.authorities.includes('READ_EHRENAMTJUSTIZDATEN') ||
           !globalSettingsStore.getKonfiguration
         "
         :title="t('app.navigation.konflikte')"
+        :to="{ name: '/konflikte/konflikteindex' }"
       />
       <v-list-item
-        :to="{ name: '/vorschlaege/vorschlaegeindex' }"
         :disabled="
           !user || !user.authorities.includes('READ_EHRENAMTJUSTIZDATEN')
         "
         :title="t('app.navigation.vorschlaege')"
+        :to="{ name: '/vorschlaege/vorschlaegeindex' }"
       />
       <v-list-item
-        :to="{ name: '/konfiguration/konfigurationindex' }"
         :disabled="!user || !user.authorities.includes('READ_KONFIGURATION')"
         :title="t('app.navigation.konfigurationen')"
+        :to="{ name: '/konfiguration/konfigurationindex' }"
       />
     </v-list>
   </v-navigation-drawer>

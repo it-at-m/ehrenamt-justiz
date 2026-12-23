@@ -1,8 +1,8 @@
 <template>
   <v-list-item
     :class="props.konfiguration.aktiv ? 'listitem' : ''"
-    :title="title"
     :subtitle="subtitle"
+    :title="title"
   >
     <template #append>
       <div
@@ -26,19 +26,18 @@
         </v-tooltip>
       </div>
       <list-item-actions
-        :show-set-active="true"
-        :show-open="true"
-        :show-edit="AuthService.checkAuth('WRITE_KONFIGURATION', t)"
         :show-delete="AuthService.checkAuth('DELETE_KONFIGURATION', t)"
-        @open="displayKonfiguration"
-        @edit="editKonfiguration"
+        :show-edit="AuthService.checkAuth('WRITE_KONFIGURATION', t)"
+        :show-open="true"
+        :show-set-active="true"
         @delete="deleteRequested"
+        @edit="editKonfiguration"
+        @open="displayKonfiguration"
       />
     </template>
   </v-list-item>
   <delete-dialog
     v-model="deleteDialogVisible"
-    :is-animation="animationAktiv"
     :descriptor-string="`${props.konfiguration.ehrenamtjustizart}/${
       props.konfiguration.bezeichnung
     }/${new Date(
@@ -46,13 +45,14 @@
     ).toLocaleDateString()} - ${new Date(
       props.konfiguration.amtsperiodebis
     ).toLocaleDateString()}`"
-    @delete="deleteConfirmed"
+    :is-animation="animationAktiv"
     @cancel="deleteCanceled"
+    @delete="deleteConfirmed"
   />
   <yes-no-dialog
     v-model="yesNoDialogVisible"
-    :dialogtitle="t('components.konfigurationListItem.activSetzen.dialogtitle')"
     :dialogtext="t('components.konfigurationListItem.activSetzen.dialogtext')"
+    :dialogtitle="t('components.konfigurationListItem.activSetzen.dialogtitle')"
     @no="cancelSetActive"
     @yes="setActive"
   />

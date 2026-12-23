@@ -8,8 +8,8 @@
       v-else
       v-model="bewerbungFormData"
       :is-animation="animationAktiv"
-      @save="save"
       @cancel="cancel"
+      @save="save"
     />
     <online-help-dialog-component
       :helptext="t('routes.bewerbungedit.onlineHelp')"

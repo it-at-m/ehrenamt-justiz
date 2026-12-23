@@ -30,28 +30,28 @@
         cols="5"
       >
         <v-btn
-          :to="{ name: '/konflikte/konflikteindex' }"
           class="ml-auto mr-2"
           data-test="konflikteloesenform-abbrechen-button"
+          :to="{ name: '/konflikte/konflikteindex' }"
           variant="text"
         >
           {{ t("components.konflikteLoesenForm.buttons.abbrechen") }}
         </v-btn>
         <v-btn
-          :disabled="!konflikteVorhanden()"
-          color="accent"
           class="mr-2"
+          color="accent"
           data-test="konflikteloesenform-alleuebernehmen-button"
+          :disabled="!konflikteVorhanden()"
           @click="alleUebernehmen"
         >
           {{ t("components.konflikteLoesenForm.buttons.alleUebernehmen") }}
         </v-btn>
         <v-btn
+          color="action"
+          data-test="konflikteloesenform-speichern-button"
           :disabled="konflikteVorhanden()"
           :loading="isSavingAnimation"
-          color="action"
           type="submit"
-          data-test="konflikteloesenform-speichern-button"
         >
           {{ t("components.konflikteLoesenForm.buttons.speichern") }}
         </v-btn>
@@ -60,21 +60,21 @@
 
     <v-tabs v-model="active_tab">
       <v-tab
-        value="bewerberZusatzangaben"
         data-test="konflikteloesenform-bewerberzusatzangaben-tab"
+        value="bewerberZusatzangaben"
         >{{ t("components.konflikteLoesenForm.tab.bewerberZusatzangaben") }}
       </v-tab>
       <v-tab
-        value="datenAusEWOUebernehmen"
         data-test="konflikteloesenform-datenausewouebernehmen-tab"
+        value="datenAusEWOUebernehmen"
         >{{ t("components.konflikteLoesenForm.tab.datenAusEWOUebernehmen") }}
       </v-tab>
     </v-tabs>
     <v-tabs-window v-model="active_tab">
       <v-tabs-window-item
+        eager
         style="padding: 1em"
         value="bewerberZusatzangaben"
-        eager
       >
         <v-card>
           <v-card-text>
@@ -87,14 +87,14 @@
                   v-model="
                     konfliktloesenformdata.person_derzeitausgeuebterberuf
                   "
+                  data-test="konflikteloesenform-derzeitigerberuf-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t('components.konflikteLoesenForm.form.derzeitigerBeruf')
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-derzeitigerberuf-textfield"
                 />
               </v-col>
             </v-row>
@@ -105,12 +105,12 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_arbeitgeber"
+                  data-test="konflikteloesenform-arbeitgeber-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="t('components.konflikteLoesenForm.form.arbeitgeber')"
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-arbeitgeber-textfield"
                 />
               </v-col>
             </v-row>
@@ -121,14 +121,14 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_telefonnummer"
+                  data-test="konflikteloesenform-telefonnummerprivat-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t('components.konflikteLoesenForm.form.telefonnummerPrivat')
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-telefonnummerprivat-textfield"
                 />
               </v-col>
             </v-row>
@@ -139,7 +139,9 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_telefongesch"
+                  data-test="konflikteloesenform-telefonnummerdienstlich-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t(
                       'components.konflikteLoesenForm.form.telefonnummerDienstlich'
@@ -147,8 +149,6 @@
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-telefonnummerdienstlich-textfield"
                 />
               </v-col>
             </v-row>
@@ -159,14 +159,14 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_telefonmobil"
+                  data-test="konflikteloesenform-telefonnummermobil-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t('components.konflikteLoesenForm.form.telefonnummerMobil')
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-telefonnummermobil-textfield"
                 />
               </v-col>
             </v-row>
@@ -177,13 +177,13 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_mailadresse"
+                  data-test="konflikteloesenform-mailadresse-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="t('components.konflikteLoesenForm.form.mailAdresse')"
                   persistent-placeholder
                   type="email"
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-mailadresse-textfield"
                 />
               </v-col>
             </v-row>
@@ -194,7 +194,9 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_ausgeuebteehrenaemter"
+                  data-test="konflikteloesenform-ausgeuebteehrenaemter-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t(
                       'components.konflikteLoesenForm.form.ausgeuebteEhrenaemter'
@@ -202,8 +204,6 @@
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-ausgeuebteehrenaemter-textfield"
                 />
               </v-col>
             </v-row>
@@ -214,14 +214,14 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_onlinebewerbung"
+                  data-test="konflikteloesenform-onlinebewerbung-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t('components.konflikteLoesenForm.form.onlineBewerbung')
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-onlinebewerbung-textfield"
                 />
               </v-col>
             </v-row>
@@ -232,14 +232,14 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_neuervorschlag"
+                  data-test="konflikteloesenform-neuervorschlag-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t('components.konflikteLoesenForm.form.neuerVorschlag')
                   "
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-neuervorschlag-textfield"
                 />
               </v-col>
             </v-row>
@@ -250,7 +250,9 @@
               >
                 <v-checkbox
                   v-model="konfliktloesenformdata.person_warbereitstaetigals"
+                  data-test="konflikteloesenform-warbereitsalsverwaltungsrichtertaetig-checkbox"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t(
                       'components.konflikteLoesenForm.form.warBereitsAlsVerwaltungsrichterTaetig',
@@ -264,8 +266,6 @@
                       }
                     )
                   "
-                  :hide-details="true"
-                  data-test="konflikteloesenform-warbereitsalsverwaltungsrichtertaetig-checkbox"
                 />
               </v-col>
             </v-row>
@@ -278,7 +278,9 @@
                   v-model="
                     konfliktloesenformdata.person_warbereitstaetigalsvorvorperiode
                   "
+                  data-test="konflikteloesenform-warbereitsinvorperiodealsverwaltungsrichtertaetig-checkbox"
                   density="compact"
+                  :hide-details="true"
                   :label="
                     t(
                       'components.konflikteLoesenForm.form.warBereitsInVorperiodeAlsVerwaltungsrichterTaetig',
@@ -292,8 +294,6 @@
                       }
                     )
                   "
-                  :hide-details="true"
-                  data-test="konflikteloesenform-warbereitsinvorperiodealsverwaltungsrichtertaetig-checkbox"
                 />
               </v-col>
             </v-row>
@@ -304,13 +304,13 @@
               >
                 <v-text-field
                   v-model="konfliktloesenformdata.person_bewerbungvom"
+                  data-test="konflikteloesenform-bewerbungvom-textfield"
                   density="compact"
+                  :hide-details="true"
                   :label="t('components.konflikteLoesenForm.form.bewerbungVom')"
                   persistent-placeholder
                   type="date"
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-bewerbungvom-textfield"
                 />
               </v-col>
             </v-row>
@@ -321,13 +321,13 @@
               >
                 <v-select
                   v-model="konfliktloesenformdata.person_status"
-                  :items="BewerbungForm.statuswerte"
+                  data-test="konflikteloesenform-status-select"
                   density="compact"
+                  :hide-details="true"
+                  :items="BewerbungForm.statuswerte"
                   :label="t('components.konflikteLoesenForm.form.status')"
                   persistent-placeholder
                   variant="outlined"
-                  :hide-details="true"
-                  data-test="konflikteloesenform-status-select"
                 />
               </v-col>
             </v-row>
@@ -335,9 +335,9 @@
         </v-card>
       </v-tabs-window-item>
       <v-tabs-window-item
+        eager
         style="padding: 1em"
         value="datenAusEWOUebernehmen"
-        eager
       >
         <v-card>
           <v-card-text>
@@ -366,12 +366,12 @@
             </v-row>
             <v-expansion-panels
               v-model="activeExpansionPanel"
-              multiple
               data-test="konflikteloesenform-expansionpanels"
+              multiple
             >
               <v-expansion-panel
-                :title="t('components.konflikteLoesenForm.expansionPanel.name')"
                 data-test="konflikteloesenform-name-expansionpanel"
+                :title="t('components.konflikteLoesenForm.expansionPanel.name')"
               >
                 <v-expansion-panel-text>
                   <!-- As the label of the first field is only partially displayed -->
@@ -382,14 +382,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_familienname"
+                        data-test="konflikteloesenform-familienname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.familienname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-familienname-textfield"
                       />
                     </v-col>
                     <v-col
@@ -412,9 +412,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(FAMILIENNAME)"
-                              :disabled="!isKonflikt(FAMILIENNAME)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-familienname-button"
+                              :disabled="!isKonflikt(FAMILIENNAME)"
                               @click="konfliktLoesenFamilienname()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -430,14 +430,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(FAMILIENNAME)"
                         v-model="konfliktloesenformdata.ewo_familienname"
+                        data-test="konflikteloesenform-ewofamilienname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.familienname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewofamilienname-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -448,14 +448,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_geburtsname"
+                        data-test="konflikteloesenform-persongeburtsname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-persongeburtsname-textfield"
                       />
                     </v-col>
                     <v-col
@@ -478,9 +478,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(GEBURTSNAME)"
-                              :disabled="!isKonflikt(GEBURTSNAME)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-persongeburtsname-button"
+                              :disabled="!isKonflikt(GEBURTSNAME)"
                               @click="konfliktLoesenGeburtsname()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -496,14 +496,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(GEBURTSNAME)"
                         v-model="konfliktloesenformdata.ewo_geburtsname"
+                        data-test="konflikteloesenform-ewopersongeburtsname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewopersongeburtsname-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -514,14 +514,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_vorname"
+                        data-test="konflikteloesenform-personvorname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.vorname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-personvorname-textfield"
                       />
                     </v-col>
                     <v-col
@@ -544,9 +544,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(VORNAME)"
-                              :disabled="!isKonflikt(VORNAME)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-personvorname-button"
+                              :disabled="!isKonflikt(VORNAME)"
                               @click="konfliktLoesenVorname()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -562,26 +562,26 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(VORNAME)"
                         v-model="konfliktloesenformdata.ewo_vorname"
+                        data-test="konflikteloesenform-ewopersonvorname-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.vorname')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewopersonvorname-textfield"
                       />
                     </v-col>
                   </v-row>
                 </v-expansion-panel-text>
               </v-expansion-panel>
               <v-expansion-panel
+                data-test="konflikteloesenform-personendaten-expansionpanel"
                 :title="
                   t(
                     'components.konflikteLoesenForm.expansionPanel.personenDaten'
                   )
                 "
-                data-test="konflikteloesenform-personendaten-expansionpanel"
               >
                 <v-expansion-panel-text>
                   <v-row>
@@ -591,15 +591,15 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_geburtsdatum"
+                        data-test="konflikteloesenform-persongeburtsdatum-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsdatum')
                         "
                         persistent-placeholder
                         type="date"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-persongeburtsdatum-textfield"
                       />
                     </v-col>
                     <v-col
@@ -622,9 +622,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(GEBURTSDATUM)"
-                              :disabled="!isKonflikt(GEBURTSDATUM)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-persongeburtsdatum-button"
+                              :disabled="!isKonflikt(GEBURTSDATUM)"
                               @click="konfliktLoesenGeburtsdatum()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -640,15 +640,15 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(GEBURTSDATUM)"
                         v-model="konfliktloesenformdata.ewo_geburtsdatum"
+                        data-test="konflikteloesenform-ewopersongeburtsdatum-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsdatum')
                         "
                         persistent-placeholder
                         type="date"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewopersongeburtsdatum-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -659,15 +659,15 @@
                     >
                       <v-select
                         v-model="konfliktloesenformdata.person_geschlecht"
-                        :items="BewerbungForm.geschlechtswerte"
+                        data-test="konflikteloesenform-persongeschlecht-select"
                         density="compact"
+                        :hide-details="true"
+                        :items="BewerbungForm.geschlechtswerte"
                         :label="
                           t('components.konflikteLoesenForm.form.geschlecht')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-persongeschlecht-select"
                       />
                     </v-col>
                     <v-col
@@ -690,9 +690,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(GESCHLECHT)"
-                              :disabled="!isKonflikt(GESCHLECHT)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-persongeschlecht-button"
+                              :disabled="!isKonflikt(GESCHLECHT)"
                               @click="konfliktLoesenGeschlecht()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -708,15 +708,15 @@
                       <v-select
                         v-if="isKonfliktOriginal(GESCHLECHT)"
                         v-model="konfliktloesenformdata.ewo_geschlecht"
-                        :items="BewerbungForm.geschlechtswerte"
+                        data-test="konflikteloesenform-ewopersongeschlecht-select"
                         density="compact"
+                        :hide-details="true"
+                        :items="BewerbungForm.geschlechtswerte"
                         :label="
                           t('components.konflikteLoesenForm.form.geschlecht')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewopersongeschlecht-select"
                       />
                     </v-col>
                   </v-row>
@@ -727,7 +727,9 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_ewoid"
+                        data-test="konflikteloesenform-ordnungsmerkmal-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.ordnungsmerkmal'
@@ -735,8 +737,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ordnungsmerkmal-textfield"
                       />
                     </v-col>
                     <v-col
@@ -759,9 +759,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(ORDNUNGSMERKMAL)"
-                              :disabled="!isKonflikt(ORDNUNGSMERKMAL)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-ordnungsmerkmal-button"
+                              :disabled="!isKonflikt(ORDNUNGSMERKMAL)"
                               @click="konfliktLoesenOrdnungsmerkmal()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -777,7 +777,9 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(ORDNUNGSMERKMAL)"
                         v-model="konfliktloesenformdata.ewo_ewoid"
+                        data-test="konflikteloesenform-ewoordnungsmerkmal-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.ordnungsmerkmal'
@@ -785,8 +787,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoordnungsmerkmal-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -797,7 +797,9 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_akademischergrad"
+                        data-test="konflikteloesenform-akademischergrad-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.akademischerGrad'
@@ -805,8 +807,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-akademischergrad-textfield"
                       />
                     </v-col>
                     <v-col
@@ -829,9 +829,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(AKADEMISCHERGRAD)"
-                              :disabled="!isKonflikt(AKADEMISCHERGRAD)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-akademischergrad-button"
+                              :disabled="!isKonflikt(AKADEMISCHERGRAD)"
                               @click="konfliktLoesenAkademischergrad()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -847,7 +847,9 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(AKADEMISCHERGRAD)"
                         v-model="konfliktloesenformdata.ewo_akademischergrad"
+                        data-test="konflikteloesenform-ewoakademischergrad-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.akademischerGrad'
@@ -855,8 +857,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoakademischergrad-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -867,14 +867,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_geburtsort"
+                        data-test="konflikteloesenform-geburtsort-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsOrt')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-geburtsort-textfield"
                       />
                     </v-col>
                     <v-col
@@ -897,9 +897,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(GEBURTSORT)"
-                              :disabled="!isKonflikt(GEBURTSORT)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-geburtsort-button"
+                              :disabled="!isKonflikt(GEBURTSORT)"
                               @click="konfliktLoesenGeburtsort()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -915,14 +915,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(GEBURTSORT)"
                         v-model="konfliktloesenformdata.ewo_geburtsort"
+                        data-test="konflikteloesenform-ewogeburtsort-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsOrt')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewogeburtsort-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -933,14 +933,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_geburtsland"
+                        data-test="konflikteloesenform-geburtsland-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsLand')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-geburtsland-textfield"
                       />
                     </v-col>
                     <v-col
@@ -963,9 +963,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(GEBURTSLAND)"
-                              :disabled="!isKonflikt(GEBURTSLAND)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-geburtsland-button"
+                              :disabled="!isKonflikt(GEBURTSLAND)"
                               @click="konfliktLoesenGeburtsland()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -981,14 +981,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(GEBURTSLAND)"
                         v-model="konfliktloesenformdata.ewo_geburtsland"
+                        data-test="konflikteloesenform-ewogeburtsland-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.geburtsLand')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewogeburtsland-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -999,14 +999,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_familienstand"
+                        data-test="konflikteloesenform-familienstand-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.familienStand')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-familienstand-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1029,9 +1029,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(FAMILIENSTAND)"
-                              :disabled="!isKonflikt(FAMILIENSTAND)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-familienstand-button"
+                              :disabled="!isKonflikt(FAMILIENSTAND)"
                               @click="konfliktLoesenFamilienstand()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1047,14 +1047,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(FAMILIENSTAND)"
                         v-model="konfliktloesenformdata.ewo_familienstand"
+                        data-test="konflikteloesenform-ewofamilienstand-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.familienStand')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewofamilienstand-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1067,7 +1067,9 @@
                         v-model="
                           konfliktloesenformdata.person_staatsangehoerigkeit
                         "
+                        data-test="konflikteloesenform-staatsangehoerigkeit-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.staatsangehoerigkeit'
@@ -1075,8 +1077,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-staatsangehoerigkeit-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1099,9 +1099,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(STAATSANGEHOERIGKEIT)"
-                              :disabled="!isKonflikt(STAATSANGEHOERIGKEIT)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-staatsangehoerigkeit-button"
+                              :disabled="!isKonflikt(STAATSANGEHOERIGKEIT)"
                               @click="konfliktLoesenStaatsangehoerigkeiten()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1119,7 +1119,9 @@
                         v-model="
                           konfliktloesenformdata.ewo_staatsangehoerigkeit
                         "
+                        data-test="konflikteloesenform-ewostaatsangehoerigkeit-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.staatsangehoerigkeit'
@@ -1127,18 +1129,16 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewostaatsangehoerigkeit-textfield"
                       />
                     </v-col>
                   </v-row>
                 </v-expansion-panel-text>
               </v-expansion-panel>
               <v-expansion-panel
+                data-test="konflikteloesenform-adresse-expansionpanel"
                 :title="
                   t('components.konflikteLoesenForm.expansionPanel.adresse')
                 "
-                data-test="konflikteloesenform-adresse-expansionpanel"
               >
                 <v-expansion-panel-text>
                   <v-row>
@@ -1148,14 +1148,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_wohnungsgeber"
+                        data-test="konflikteloesenform-wohnungsgeber-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.wohnungsgeber')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-wohnungsgeber-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1178,9 +1178,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(WOHNUNGSGEBER)"
-                              :disabled="!isKonflikt(WOHNUNGSGEBER)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-wohnungsgeber-button"
+                              :disabled="!isKonflikt(WOHNUNGSGEBER)"
                               @click="konfliktLoesenWohnungsgeber()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1196,14 +1196,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(WOHNUNGSGEBER)"
                         v-model="konfliktloesenformdata.ewo_wohnungsgeber"
+                        data-test="konflikteloesenform-ewowohnungsgeber-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.wohnungsgeber')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewowohnungsgeber-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1214,14 +1214,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_strasse"
+                        data-test="konflikteloesenform-strasse-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.strasse')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-strasse-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1244,9 +1244,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(STRASSE)"
-                              :disabled="!isKonflikt(STRASSE)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-strasse-button"
+                              :disabled="!isKonflikt(STRASSE)"
                               @click="konfliktLoesenStrasse()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1262,14 +1262,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(STRASSE)"
                         v-model="konfliktloesenformdata.ewo_strasse"
+                        data-test="konflikteloesenform-ewostrasse-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.strasse')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewostrasse-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1280,14 +1280,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_hausnummer"
+                        data-test="konflikteloesenform-hausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.hausnummer')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-hausnummer-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1310,9 +1310,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(HAUSNUMMER)"
-                              :disabled="!isKonflikt(HAUSNUMMER)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-hausnummer-button"
+                              :disabled="!isKonflikt(HAUSNUMMER)"
                               @click="konfliktLoesenHausnummer()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1328,14 +1328,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(HAUSNUMMER)"
                         v-model="konfliktloesenformdata.ewo_hausnummer"
+                        data-test="konflikteloesenform-ewohausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.hausnummer')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewohausnummer-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1346,7 +1346,9 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_appartmentnummer"
+                        data-test="konflikteloesenform-appartmentnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.appartmentNummer'
@@ -1354,8 +1356,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-appartmentnummer-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1378,9 +1378,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(APPARTMENTNUMMER)"
-                              :disabled="!isKonflikt(APPARTMENTNUMMER)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-appartmentnummer-button"
+                              :disabled="!isKonflikt(APPARTMENTNUMMER)"
                               @click="konfliktLoesenAppartmentnummer()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1396,7 +1396,9 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(APPARTMENTNUMMER)"
                         v-model="konfliktloesenformdata.ewo_appartmentnummer"
+                        data-test="konflikteloesenform-ewoappartmentnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.appartmentNummer'
@@ -1404,8 +1406,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoappartmentnummer-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1418,7 +1418,9 @@
                         v-model="
                           konfliktloesenformdata.person_buchstabehausnummer
                         "
+                        data-test="konflikteloesenform-buchstabehausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.buchstabeHausnummer'
@@ -1426,8 +1428,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-buchstabehausnummer-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1450,9 +1450,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(BUCHSTABEHAUSNUMMER)"
-                              :disabled="!isKonflikt(BUCHSTABEHAUSNUMMER)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-buchstabehausnummer-button"
+                              :disabled="!isKonflikt(BUCHSTABEHAUSNUMMER)"
                               @click="konfliktLoesenBuchstabehausnummer()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1468,7 +1468,9 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(BUCHSTABEHAUSNUMMER)"
                         v-model="konfliktloesenformdata.ewo_buchstabehausnummer"
+                        data-test="konflikteloesenform-ewobuchstabehausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.buchstabeHausnummer'
@@ -1476,8 +1478,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewobuchstabehausnummer-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1488,14 +1488,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_stockwerk"
+                        data-test="konflikteloesenform-stockwerk-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.stockwerk')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-stockwerk-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1518,9 +1518,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(STOCKWERK)"
-                              :disabled="!isKonflikt(STOCKWERK)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-stockwerk-button"
+                              :disabled="!isKonflikt(STOCKWERK)"
                               @click="konfliktLoesenStockwerk()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1536,14 +1536,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(STOCKWERK)"
                         v-model="konfliktloesenformdata.ewo_stockwerk"
+                        data-test="konflikteloesenform-ewostockwerk-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.stockwerk')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewostockwerk-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1556,7 +1556,9 @@
                         v-model="
                           konfliktloesenformdata.person_teilnummerhausnummer
                         "
+                        data-test="konflikteloesenform-teilnummerhausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.teilnummerHausnummer'
@@ -1564,8 +1566,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-teilnummerhausnummer-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1588,9 +1588,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(TEILNUMMERHAUSNUMMER)"
-                              :disabled="!isKonflikt(TEILNUMMERHAUSNUMMER)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-teilnummerhausnummer-button"
+                              :disabled="!isKonflikt(TEILNUMMERHAUSNUMMER)"
                               @click="konfliktLoesenTeilnummerhausnummer()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1608,7 +1608,9 @@
                         v-model="
                           konfliktloesenformdata.ewo_teilnummerhausnummer
                         "
+                        data-test="konflikteloesenform-ewoteilnummerhausnummer-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.teilnummerHausnummer'
@@ -1616,8 +1618,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoteilnummerhausnummer-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1628,14 +1628,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_adresszusatz"
+                        data-test="konflikteloesenform-adresszusatz-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.adressZusatz')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-adresszusatz-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1658,9 +1658,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(ADRESSZUSATZ)"
-                              :disabled="!isKonflikt(ADRESSZUSATZ)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-adresszusatz-button"
+                              :disabled="!isKonflikt(ADRESSZUSATZ)"
                               @click="konfliktLoesenAdresszusatz()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1676,14 +1676,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(ADRESSZUSATZ)"
                         v-model="konfliktloesenformdata.ewo_adresszusatz"
+                        data-test="konflikteloesenform-ewoadresszusatz-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.adressZusatz')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoadresszusatz-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1694,14 +1694,14 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_postleitzahl"
+                        data-test="konflikteloesenform-postleitzahl-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.postleitzahl')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-postleitzahl-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1724,9 +1724,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(POSTLEITZAHL)"
-                              :disabled="!isKonflikt(POSTLEITZAHL)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-postleitzahl-button"
+                              :disabled="!isKonflikt(POSTLEITZAHL)"
                               @click="konfliktLoesenPostleitzahl()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1742,14 +1742,14 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(POSTLEITZAHL)"
                         v-model="konfliktloesenformdata.ewo_postleitzahl"
+                        data-test="konflikteloesenform-ewopostleitzahl-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t('components.konflikteLoesenForm.form.postleitzahl')
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewopostleitzahl-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1760,12 +1760,12 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_ort"
+                        data-test="konflikteloesenform-ort-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="t('components.konflikteLoesenForm.form.ort')"
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ort-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1788,9 +1788,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(ORT)"
-                              :disabled="!isKonflikt(ORT)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-ort-button"
+                              :disabled="!isKonflikt(ORT)"
                               @click="konfliktLoesenOrt()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1806,12 +1806,12 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(ORT)"
                         v-model="konfliktloesenformdata.ewo_ort"
+                        data-test="konflikteloesenform-ewoort-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="t('components.konflikteLoesenForm.form.ort')"
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoort-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1822,8 +1822,10 @@
                     >
                       <v-select
                         v-model="konfliktloesenformdata.person_wohnungsstatus"
-                        :items="WOHNUNGSSTATUS_ARTEN"
+                        data-test="konflikteloesenform-wohnungsstatus-select"
                         density="compact"
+                        :hide-details="true"
+                        :items="WOHNUNGSSTATUS_ARTEN"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.wohnungsstatus'
@@ -1831,8 +1833,6 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-wohnungsstatus-select"
                       />
                     </v-col>
                     <v-col
@@ -1855,9 +1855,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(WOHNUNGSSTATUS)"
-                              :disabled="!isKonflikt(WOHNUNGSSTATUS)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-wohnungsstatus-button"
+                              :disabled="!isKonflikt(WOHNUNGSSTATUS)"
                               @click="konfliktLoesenWohnungsstatus()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1873,8 +1873,10 @@
                       <v-select
                         v-if="isKonfliktOriginal(WOHNUNGSSTATUS)"
                         v-model="konfliktloesenformdata.ewo_wohnungsstatus"
-                        :items="WOHNUNGSSTATUS_ARTEN"
+                        data-test="konflikteloesenform-ewowohnungsstatus-select"
                         density="compact"
+                        :hide-details="true"
+                        :items="WOHNUNGSSTATUS_ARTEN"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.wohnungsstatus'
@@ -1882,18 +1884,16 @@
                         "
                         persistent-placeholder
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewowohnungsstatus-select"
                       />
                     </v-col>
                   </v-row>
                 </v-expansion-panel-text>
               </v-expansion-panel>
               <v-expansion-panel
+                data-test="konflikteloesenform-sonstiges-expansionpanel"
                 :title="
                   t('components.konflikteLoesenForm.expansionPanel.sonstiges')
                 "
-                data-test="konflikteloesenform-sonstiges-expansionpanel"
               >
                 <v-expansion-panel-text>
                   <v-row>
@@ -1903,7 +1903,9 @@
                     >
                       <v-text-field
                         v-model="konfliktloesenformdata.person_inmuenchenseit"
+                        data-test="konflikteloesenform-inmuenchenwohnhaftseit-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.inMuenchenWohnhaftSeit'
@@ -1912,8 +1914,6 @@
                         persistent-placeholder
                         type="date"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-inmuenchenwohnhaftseit-textfield"
                       />
                     </v-col>
                     <v-col
@@ -1936,9 +1936,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(INMUENCHENSEIT)"
-                              :disabled="!isKonflikt(INMUENCHENSEIT)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-inmuenchenwohnhaftseit-button"
+                              :disabled="!isKonflikt(INMUENCHENSEIT)"
                               @click="konfliktLoesenInMuenchenseit()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -1954,7 +1954,9 @@
                       <v-text-field
                         v-if="isKonfliktOriginal(INMUENCHENSEIT)"
                         v-model="konfliktloesenformdata.ewo_inmuenchenseit"
+                        data-test="konflikteloesenform-ewoinmuenchenwohnhaftseit-textfield"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.inMuenchenWohnhaftSeit'
@@ -1963,8 +1965,6 @@
                         persistent-placeholder
                         type="date"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoinmuenchenwohnhaftseit-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -1975,18 +1975,18 @@
                     >
                       <v-textarea
                         v-model="konfliktloesenformdata.person_auskunftssperre"
+                        data-test="konflikteloesenform-auskunftssperre-textarea"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.auskunftsSperre'
                           )
                         "
-                        persistent-placeholder
                         no-resize
+                        persistent-placeholder
                         rows="2"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-auskunftssperre-textarea"
                       />
                     </v-col>
                     <v-col
@@ -2009,9 +2009,9 @@
                           <span v-bind="props">
                             <v-btn
                               v-if="isKonfliktOriginal(AUSKUNFTSSPERRE)"
-                              :disabled="!isKonflikt(AUSKUNFTSSPERRE)"
                               class="button-konflikt-loesen"
                               data-test="konflikteloesenform-auskunftssperre-button"
+                              :disabled="!isKonflikt(AUSKUNFTSSPERRE)"
                               @click="konfliktLoesenAuskunftssperren()"
                             >
                               <v-icon :icon="mdiTransferLeft" />
@@ -2027,18 +2027,18 @@
                       <v-textarea
                         v-if="isKonfliktOriginal(AUSKUNFTSSPERRE)"
                         v-model="konfliktloesenformdata.ewo_auskunftssperre"
+                        data-test="konflikteloesenform-ewoauskunftssperre-textarea"
                         density="compact"
+                        :hide-details="true"
                         :label="
                           t(
                             'components.konflikteLoesenForm.form.auskunftsSperre'
                           )
                         "
-                        persistent-placeholder
                         no-resize
+                        persistent-placeholder
                         rows="2"
                         variant="outlined"
-                        :hide-details="true"
-                        data-test="konflikteloesenform-ewoauskunftssperre-textarea"
                       />
                     </v-col>
                   </v-row>
