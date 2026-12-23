@@ -16,7 +16,8 @@
     "post-build": "cyclonedx-npm --omit dev --omit optional --output-reproducible -o dist/application.cdx.json",
     "preview": "vite preview --port 8081",
     "lint": "npm run pre-build && prettier . --check --cache && eslint . --cache --concurrency auto && vue-tsc --build --noEmit",
-    "fix": "prettier . --write --cache && eslint . --fix --cache --concurrency auto"
+    "fix": "prettier . --write --cache && eslint . --fix --cache --concurrency auto",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/roboto": "5.3.0",
@@ -48,6 +49,7 @@
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
+    "@playwright/test": "1.66.0",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-vue": "10.12.1",
