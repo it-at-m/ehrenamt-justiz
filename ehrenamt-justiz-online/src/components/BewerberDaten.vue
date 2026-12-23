@@ -3,67 +3,67 @@
     <v-form
       ref="form"
       class="m-form m-form--default"
-      @submit.prevent="checkAndNextStep"
       @keydown.enter.prevent="checkAndNextStep"
+      @submit.prevent="checkAndNextStep"
     >
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.vorname"
-          :label="t('bewerberDaten.vorname.label')"
-          :required="true"
-          :error-msg="errorMsgVorname"
-          max="255"
           data-test="bewerberdaten-vorname-mucinput"
+          :error-msg="errorMsgVorname"
+          :label="t('bewerberDaten.vorname.label')"
+          max="255"
+          :required="true"
         />
       </v-row>
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.nachname"
-          :label="t('bewerberDaten.nachname.label')"
-          :required="true"
-          :error-msg="errorMsgNachname"
-          max="300"
           data-test="bewerberdaten-nachname-mucinput"
+          :error-msg="errorMsgNachname"
+          :label="t('bewerberDaten.nachname.label')"
+          max="300"
+          :required="true"
         />
       </v-row>
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.geburtsdatum"
+          data-test="bewerberdaten-geburtsdatum-mucinput"
+          :error-msg="errorMsgGeburtsdatum"
           :label="t('bewerberDaten.geburtsdatum.label')"
           :required="true"
           type="date"
-          :error-msg="errorMsgGeburtsdatum"
-          data-test="bewerberdaten-geburtsdatum-mucinput"
           @keydown.ctrl.v="zwischenablageEinfuegen()"
         />
       </v-row>
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.beruf"
-          :label="t('bewerberDaten.beruf.label')"
-          :required="true"
-          :error-msg="errorMsgBeruf"
-          max="255"
           data-test="bewerberdaten-beruf-mucinput"
+          :error-msg="errorMsgBeruf"
+          :label="t('bewerberDaten.beruf.label')"
+          max="255"
+          :required="true"
         />
       </v-row>
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.telefonnummer"
-          :label="t('bewerberDaten.telefonnummer.label')"
-          :error-msg="errorMsgTelefonnummer"
-          max="255"
           data-test="bewerberdaten-telefonnummer-mucinput"
+          :error-msg="errorMsgTelefonnummer"
+          :label="t('bewerberDaten.telefonnummer.label')"
+          max="255"
         />
       </v-row>
       <v-row density="compact">
         <muc-input
           v-model="onlineBewerbungFormData.mail"
-          :label="t('bewerberDaten.mail.label')"
-          :required="true"
-          :error-msg="errorMsgMail"
-          max="150"
           data-test="bewerberdaten-mail-mucinput"
+          :error-msg="errorMsgMail"
+          :label="t('bewerberDaten.mail.label')"
+          max="150"
+          :required="true"
         />
       </v-row>
       <muc-divider />
@@ -71,14 +71,14 @@
         <v-col
           class="button-wrapper"
           cols="12"
-          sm="3"
-          md="3"
           lg="3"
+          md="3"
+          sm="3"
           xl="3"
         >
           <muc-button
-            variant="primary"
             data-test="bewerberdaten-zurueck-button"
+            variant="primary"
             @click="previousStep"
           >
             {{ t("bewerberDaten.buttons.zurueck") }}
@@ -90,15 +90,15 @@
         <v-col
           class="button-wrapper"
           cols="12"
-          sm="3"
-          md="3"
           lg="3"
+          md="3"
+          sm="3"
           xl="3"
         >
           <muc-button
-            variant="primary"
             data-test="bewerberdaten-weiter-button"
             type="submit"
+            variant="primary"
           >
             {{ t("bewerberDaten.buttons.weiter") }}
             <svg class="m-button__icon">
@@ -109,14 +109,14 @@
         <v-col
           class="button-wrapper"
           cols="12"
-          sm="3"
-          md="3"
           lg="3"
+          md="3"
+          sm="3"
           xl="3"
         >
           <muc-button
-            variant="secondary"
             data-test="bewerberdaten-leeren-button"
+            variant="secondary"
             @click="clearInputs()"
             >{{ t("bewerberDaten.buttons.leeren") }}
             <svg class="m-button__icon">

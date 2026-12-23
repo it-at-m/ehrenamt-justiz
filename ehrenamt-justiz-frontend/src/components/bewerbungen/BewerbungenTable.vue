@@ -9,13 +9,13 @@
           >
             <v-text-field
               v-model="search"
-              prepend-inner-icon="mdi-magnify"
-              :label="t('components.bewerbungenTable.suche')"
-              single-line
-              hide-details
-              clearable
               autofocus
+              clearable
               data-test="bewerbungtable-suche-textfield"
+              hide-details
+              :label="t('components.bewerbungenTable.suche')"
+              prepend-inner-icon="mdi-magnify"
+              single-line
               @keydown.enter.prevent="enableReload && reload()"
             />
           </v-col>
@@ -24,13 +24,13 @@
             cols="2"
           >
             <v-btn
+              color="confirmDelete"
+              data-test="bewerbungtable-loeschen-button"
               :disabled="
                 !user ||
                 !user.authorities.includes('DELETE_EHRENAMTJUSTIZDATEN') ||
                 selectedUUIDs.length == 0
               "
-              data-test="bewerbungtable-loeschen-button"
-              color="confirmDelete"
               @click="deleteRequested"
               >{{ t("components.bewerbungenTable.buttons.loeschen") }}</v-btn
             >
@@ -40,6 +40,8 @@
             cols="3"
           >
             <v-btn
+              color="accent"
+              data-test="bewerbungtable-zurvorschlagsliste-button"
               :disabled="
                 !user ||
                 !user.authorities.includes('READ_EHRENAMTJUSTIZDATEN') ||
@@ -48,8 +50,6 @@
                 ) ||
                 selectedUUIDs.length == 0
               "
-              data-test="bewerbungtable-zurvorschlagsliste-button"
-              color="accent"
               :loading="vorschlagsListeAnimationAktiv"
               @click="aufVorschlagslisteSetzen"
               >{{
@@ -62,14 +62,14 @@
             cols="3"
           >
             <v-btn
+              color="accent"
+              data-test="bewerbungtable-datenherunterladen-button"
               :disabled="
                 !user ||
                 !user.authorities.includes(
                   'READ_EHRENAMTJUSTIZDATEN_AUSKUNFTSSPERRE'
                 )
               "
-              data-test="bewerbungtable-datenherunterladen-button"
-              color="accent"
               @click="datenHerunterladen"
               >{{
                 t("components.bewerbungenTable.buttons.datenHerunterladen")
@@ -84,27 +84,27 @@
         :headers="headers"
         :items="personenTableData"
         :items-length="totalItems"
-        show-select
         :items-per-page-text="
           t('components.bewerbungenTable.table.itemsperpagetext')
         "
-        :row-props="getRowProps"
         :loading="loadingAnimationAktiv"
         :multi-sort="true"
+        :row-props="getRowProps"
+        show-select
         @update:options="loadItems"
       >
         <template #top>
           <delete-dialog
             v-model="deleteDialogVisible"
-            :is-animation="deleteAnimationAktiv"
             :descriptor-string="
               t('components.bewerbungenTable.table.delete.dialogtext', {
                 count: selectedUUIDs.length,
               })
             "
+            :is-animation="deleteAnimationAktiv"
             :type-string="2"
-            @delete="deleteConfirmed"
             @cancel="deleteCanceled"
+            @delete="deleteConfirmed"
           />
         </template>
         <template #[`item.geburtsdatum`]="{ internalItem }">
@@ -187,10 +187,10 @@
                 t
               )
             "
+            color="primary"
             data-test="bewerbungtable-bewerbungtable-datenherunterladen-checkbox"
             :indeterminate="someSelected && !allSelected"
             :model-value="allSelected"
-            color="primary"
             @update:model-value="selectAll(!allSelected)"
           />
         </template>
@@ -202,9 +202,9 @@
         </template>
       </v-data-table-server>
       <invalide-personen-select
+        :invalide-personen="invalidePersonen"
         :model-value="invalidePersonenSelectVisible"
         :vorschlags-liste-animation-aktiv="vorschlagsListeAnimationAktiv"
-        :invalide-personen="invalidePersonen"
         @cancel-invalide-personen-select="
           abbruchBewerberAufVorschlagslisteUebernehmen
         "
@@ -213,15 +213,15 @@
     </v-card>
     <yes-no-dialog
       v-model="yesNoDialogVisible"
-      :dialogtitle="
-        t(
-          'components.bewerbungenTable.table.aufVorschlagslisteSetzen.dialogtitle'
-        )
-      "
       :dialogtext="
         t(
           'components.bewerbungenTable.table.aufVorschlagslisteSetzen.dialogtext',
           { count: selectedUUIDs.length }
+        )
+      "
+      :dialogtitle="
+        t(
+          'components.bewerbungenTable.table.aufVorschlagslisteSetzen.dialogtitle'
         )
       "
       :is-animation="vorschlagsListeAnimationAktiv"

@@ -9,9 +9,9 @@
         <template #content>
           {{ t("mainView.info") }}
           <muc-link
-            label="hier"
-            href="https://stadt.muenchen.de/service/info/hauptabteilung-ii-buergerangelegenheiten/1080614/"
             data-test="allgemeineinfo-abteilung-muclink"
+            href="https://stadt.muenchen.de/service/info/hauptabteilung-ii-buergerangelegenheiten/1080614/"
+            label="hier"
           />
         </template>
       </muc-callout>
@@ -32,20 +32,20 @@
           <br /><br />
           {{ t("mainView.datenschutzErklaerung.content6") }}
           <muc-link
-            :label="t('mainView.datenschutzErklaerung.links.datenschutz')"
-            href="https://stadt.muenchen.de/infos/impressum-datenschutz.html#datenschutz"
             data-test="allgemeineinfo-datenschutz-muclink"
+            href="https://stadt.muenchen.de/infos/impressum-datenschutz.html#datenschutz"
+            :label="t('mainView.datenschutzErklaerung.links.datenschutz')"
           />
           {{ t("mainView.datenschutzErklaerung.content7") }}
           <br /><br />
           <muc-link
+            data-test="allgemeineinfo-elektronischekommunikation-muclink"
+            href="https://stadt.muenchen.de/infos/elektronische-kommunikation.html"
             :label="
               t(
                 'mainView.datenschutzErklaerung.links.elektronischeKommunikation'
               )
             "
-            href="https://stadt.muenchen.de/infos/elektronische-kommunikation.html"
-            data-test="allgemeineinfo-elektronischekommunikation-muclink"
           />
           <br /><br />
           {{ t("mainView.datenschutzErklaerung.content8") }}
@@ -56,15 +56,15 @@
         <v-col
           class="button-wrapper"
           cols="2"
-          sm="2"
-          md="2"
           lg="2"
+          md="2"
+          sm="2"
           xl="2"
         >
           <muc-button
-            variant="primary"
-            type="submit"
             data-test="allgemeineinfo-weiter-button"
+            type="submit"
+            variant="primary"
           >
             {{ t("allgemeineInfo.buttons.weiter") }}
             <svg class="m-button__icon">
@@ -75,9 +75,9 @@
         <v-col
           class="button-wrapper"
           cols="10"
-          sm="10"
-          md="10"
           lg="10"
+          md="10"
+          sm="10"
           xl="10"
         />
       </v-row>

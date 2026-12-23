@@ -7,8 +7,8 @@
         useActiveKonfigurationStore().getTechnischeKonfiguration
       "
       class="d-flex align-center flex-column w-100"
-      title=""
       :disabled="false"
+      title=""
     >
       <template #headerPrefix
         ><div
@@ -73,10 +73,10 @@
         <v-container class="v-card-main-container">
           <muc-stepper
             ref="stepperRef"
-            :step-items="STEPPER_ITEMS"
             :active-item="activeStep"
-            :disable-previous-steps="true"
             data-test="mainview-mucstepper"
+            :disable-previous-steps="true"
+            :step-items="STEPPER_ITEMS"
             @change-step="changeStep"
           />
           <muc-divider />
@@ -86,18 +86,18 @@
           <div v-if="currentView === 1">
             <bewerber-daten
               v-model="onlineBewerbungFormData"
-              @previous-step="decreaseCurrentView"
               @check-and-next-step="checkAndIncreaseCurrentView"
+              @previous-step="decreaseCurrentView"
             />
           </div>
           <div v-if="currentView === 2">
             <verfassungstreue-bestaetigen
               v-model="onlineBewerbungFormData"
-              @previous-step="decreaseCurrentView"
-              @save="speichern"
               @erstellen-verfassungstreue-muster="
                 erstellenVerfassungstreueMuster
               "
+              @previous-step="decreaseCurrentView"
+              @save="speichern"
             />
           </div>
           <div v-if="currentView === 3">

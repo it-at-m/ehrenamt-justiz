@@ -9,13 +9,13 @@
           >
             <v-text-field
               v-model="search"
-              prepend-inner-icon="mdi-magnify"
-              :label="t('components.konflikteTable.suche')"
-              single-line
-              hide-details
-              clearable
               autofocus
+              clearable
               data-test="konfliktetable-suche-textfield"
+              hide-details
+              :label="t('components.konflikteTable.suche')"
+              prepend-inner-icon="mdi-magnify"
+              single-line
               @keydown.enter.prevent="enableReload && reload()"
             />
           </v-col>
@@ -38,27 +38,27 @@
         :headers="headers"
         :items="personenTableData"
         :items-length="totalItems"
-        show-select
         :items-per-page-text="
           t('components.konflikteTable.table.itemsperpagetext')
         "
-        :row-props="getRowProps"
         :loading="loadingAnimationAktiv"
         :multi-sort="true"
+        :row-props="getRowProps"
+        show-select
         @update:options="loadItems"
       >
         <template #top>
           <delete-dialog
             v-model="deleteDialogVisible"
-            :is-animation="deleteAnimationAktiv"
             :descriptor-string="
               t('components.konflikteTable.table.delete.dialogtext', {
                 count: selectedUUIDs.length,
               })
             "
+            :is-animation="deleteAnimationAktiv"
             :type-string="2"
-            @delete="deleteConfirmed"
             @cancel="deleteCanceled"
+            @delete="deleteConfirmed"
           />
         </template>
 
@@ -123,10 +123,10 @@
                 t
               )
             "
-            :indeterminate="someSelected && !allSelected"
-            :model-value="allSelected"
             color="primary"
             data-test="konfliktetable-selectall-checkbox"
+            :indeterminate="someSelected && !allSelected"
+            :model-value="allSelected"
             @update:model-value="selectAll(!allSelected)"
           />
         </template>

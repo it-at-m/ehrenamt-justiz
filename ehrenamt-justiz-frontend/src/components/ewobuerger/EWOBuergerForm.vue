@@ -19,8 +19,8 @@
           cols="9"
         >
           <v-btn
-            color="accent"
             class="mr-2"
+            color="accent"
             data-test="ewobuergerform-felderleeren-button"
             @click="felderLeeren"
           >
@@ -28,9 +28,9 @@
           </v-btn>
           <v-btn
             color="action"
+            data-test="ewobuergerform-inewosuchen-button"
             :loading="isAnimation"
             type="submit"
-            data-test="ewobuergerform-inewosuchen-button"
           >
             {{ t("components.eWOBuergerForm.buttons.inEWOSuchen") }}
           </v-btn>
@@ -40,14 +40,14 @@
         <v-col class="col">
           <v-text-field
             v-model="ewobuergerdata.familienname"
-            :rules="[rules.required(t('composables.rules.required'))]"
-            :label="t('components.eWOBuergerForm.familienname')"
-            persistent-placeholder
-            density="compact"
-            variant="outlined"
             autofocus
-            maxlength="300"
             data-test="ewobuergerform-familienname-textfield"
+            density="compact"
+            :label="t('components.eWOBuergerForm.familienname')"
+            maxlength="300"
+            persistent-placeholder
+            :rules="[rules.required(t('composables.rules.required'))]"
+            variant="outlined"
           />
         </v-col>
       </v-row>
@@ -55,13 +55,13 @@
         <v-col class="col">
           <v-text-field
             v-model="ewobuergerdata.vorname"
-            :rules="[rules.required(t('composables.rules.required'))]"
-            :label="t('components.eWOBuergerForm.vorname')"
-            persistent-placeholder
-            density="compact"
-            variant="outlined"
-            maxlength="255"
             data-test="ewobuergerform-vorname-textfield"
+            density="compact"
+            :label="t('components.eWOBuergerForm.vorname')"
+            maxlength="255"
+            persistent-placeholder
+            :rules="[rules.required(t('composables.rules.required'))]"
+            variant="outlined"
           />
         </v-col>
       </v-row>
@@ -69,6 +69,8 @@
         <v-col class="col">
           <v-text-field
             v-model="ewobuergerdata.geburtsdatum"
+            data-test="ewobuergerform-geburtsdatum-textfield"
+            density="compact"
             :label="t('components.eWOBuergerForm.geburtsdatum')"
             persistent-placeholder
             :rules="
@@ -88,9 +90,7 @@
                   ]
             "
             type="date"
-            density="compact"
             variant="outlined"
-            data-test="ewobuergerform-geburtsdatum-textfield"
           />
         </v-col>
       </v-row>

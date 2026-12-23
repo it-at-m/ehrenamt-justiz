@@ -36,17 +36,17 @@
         cols="6"
       >
         <v-btn
-          variant="text"
           class="ml-auto mr-2"
           data-test="bewerbungform-abbruch-button"
+          variant="text"
           @click="abbruch"
         >
           {{ t("components.bewerbungForm.buttons.abbrechen") }}
         </v-btn>
         <v-btn
           v-if="bewerbung.action === BEARBEIGUNGS_MODUS.EDIT_MODUS"
-          color="accent"
           class="mr-2"
+          color="accent"
           data-test="bewerbungform-felderleeren-button"
           @click="felderLeeren"
         >
@@ -55,9 +55,9 @@
         <v-btn
           v-if="bewerbung.action === BEARBEIGUNGS_MODUS.EDIT_MODUS"
           color="action"
+          data-test="bewerbungform-speichern-button"
           :loading="isAnimation"
           type="submit"
-          data-test="bewerbungform-speichern-button"
         >
           {{ t("components.bewerbungForm.buttons.speichern") }}
         </v-btn>
@@ -71,26 +71,26 @@
             AuthService.checkAuth('READ_EHRENAMTJUSTIZDATEN_AUSKUNFTSSPERRE', t)
           "
           v-model="bewerbung.validierungdeaktivieren"
-          :label="t('components.bewerbungForm.header.validierungDeaktivieren')"
           data-test="bewerbungform-validieren-checkbox"
+          :label="t('components.bewerbungForm.header.validierungDeaktivieren')"
           @update:model-value="validieren"
         />
       </v-col>
     </v-row>
     <v-tabs v-model="active_tab">
       <v-tab
-        value="ewo"
         data-test="bewerbungform-ewo-tab"
+        value="ewo"
         >{{ t("components.bewerbungForm.tabs.ausEwo") }}</v-tab
       >
       <v-tab
-        value="bewerber"
         data-test="bewerbungform-bewerber-tab"
+        value="bewerber"
         >{{ t("components.bewerbungForm.tabs.bewerberZusatzangaben") }}
       </v-tab>
       <v-tab
-        value="bestaetigungVerfassungstreue"
         data-test="bewerbungform-bestaetigungVerfassungstreue-tab"
+        value="bestaetigungVerfassungstreue"
         >{{
           t("components.bewerbungForm.tabs.bestaetigungVerfassungstrue")
         }}</v-tab
@@ -98,9 +98,9 @@
     </v-tabs>
     <v-tabs-window v-model="active_tab">
       <v-tabs-window-item
+        eager
         style="padding: 1em"
         value="ewo"
-        eager
       >
         <v-card>
           <v-card-text>
@@ -109,41 +109,41 @@
               multiple
             >
               <v-expansion-panel
+                data-test="bewerbungform-ewo-expansionpanel"
                 :title="
                   t('components.bewerbungForm.tabEwo.expansionPanel.name')
                 "
-                data-test="bewerbungform-ewo-expansionpanel"
               >
                 <v-expansion-panel-text>
                   <v-row>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_vorname"
+                        data-test="bewerbungform-vorname-textfield"
+                        density="compact"
+                        disabled
+                        :label="t('components.bewerbungForm.tabEwo.vorname')"
+                        persistent-placeholder
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        :label="t('components.bewerbungForm.tabEwo.vorname')"
-                        persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-vorname-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_familienname"
-                        :rules="[
-                          rules.required(t('composables.rules.required')),
-                        ]"
+                        data-test="bewerbungform-familienname-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.familienname')
                         "
                         persistent-placeholder
-                        density="compact"
+                        :rules="[
+                          rules.required(t('composables.rules.required')),
+                        ]"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-familienname-textfield"
                       />
                     </v-col>
                     <v-col
@@ -158,14 +158,14 @@
                     >
                       <v-text-field
                         v-model="bewerbung.ewo_geburtsname"
+                        data-test="bewerbungform-geburtsname-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.geburtsname')
                         "
                         persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-geburtsname-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -191,61 +191,61 @@
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewoid"
-                        :rules="[
-                          rules.required(t('composables.rules.required')),
-                        ]"
+                        data-test="bewerbungform-ordnungsmerkmal-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.ordnungsmerkmal')
                         "
                         persistent-placeholder
-                        density="compact"
+                        :rules="[
+                          rules.required(t('composables.rules.required')),
+                        ]"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-ordnungsmerkmal-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_akademischergrad"
+                        data-test="bewerbungform-akademischerGrad-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.akademischerGrad')
                         "
                         persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-akademischerGrad-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-select
                         v-model="bewerbung.ewo_geschlecht"
+                        data-test="bewerbungform-geschlecht-select"
+                        density="compact"
+                        disabled
                         :items="geschlechtswerte"
+                        :label="t('components.bewerbungForm.tabEwo.geschlecht')"
+                        persistent-placeholder
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        :label="t('components.bewerbungForm.tabEwo.geschlecht')"
-                        persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-geschlecht-select"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_familienstand"
-                        :rules="[
-                          rules.required(t('composables.rules.required')),
-                        ]"
+                        data-test="bewerbungform-familienStand-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.familienStand')
                         "
                         persistent-placeholder
-                        density="compact"
+                        :rules="[
+                          rules.required(t('composables.rules.required')),
+                        ]"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-familienStand-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -254,6 +254,13 @@
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_geburtsdatum"
+                        data-test="bewerbungform-geburtsdatum-textfield"
+                        density="compact"
+                        disabled
+                        :label="
+                          t('components.bewerbungForm.tabEwo.geburtsdatum')
+                        "
+                        persistent-placeholder
                         :rules="
                           bewerbung.validierungdeaktivieren
                             ? [rules.required(t('composables.rules.required'))]
@@ -270,50 +277,52 @@
                                 ),
                               ]
                         "
-                        :label="
-                          t('components.bewerbungForm.tabEwo.geburtsdatum')
-                        "
-                        persistent-placeholder
                         type="date"
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-geburtsdatum-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_geburtsort"
+                        data-test="bewerbungform-geburtsort-textfield"
+                        density="compact"
+                        disabled
+                        :label="t('components.bewerbungForm.tabEwo.geburtsOrt')"
+                        persistent-placeholder
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        :label="t('components.bewerbungForm.tabEwo.geburtsOrt')"
-                        persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-geburtsort-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_geburtsland"
-                        :rules="[
-                          rules.required(t('composables.rules.required')),
-                        ]"
+                        data-test="bewerbungform-geburtsland-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.geburtsLand')
                         "
                         persistent-placeholder
-                        density="compact"
+                        :rules="[
+                          rules.required(t('composables.rules.required')),
+                        ]"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-geburtsland-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-textarea
                         v-model="bewerbung.ewo_staatsangehoerigkeit"
+                        data-test="bewerbungform-staatsangehoerigkeit-textarea"
+                        density="compact"
+                        disabled
+                        :label="
+                          t(
+                            'components.bewerbungForm.tabEwo.staatsangehoerigkeit'
+                          )
+                        "
+                        persistent-placeholder
                         :rules="
                           bewerbung.validierungdeaktivieren
                             ? []
@@ -327,16 +336,7 @@
                                 ),
                               ]
                         "
-                        :label="
-                          t(
-                            'components.bewerbungForm.tabEwo.staatsangehoerigkeit'
-                          )
-                        "
-                        persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-staatsangehoerigkeit-textarea"
                       />
                     </v-col>
                   </v-row>
@@ -364,15 +364,15 @@
                     >
                       <v-text-field
                         v-model="bewerbung.ewo_strasse"
+                        data-test="bewerbungform-strasse-textfield"
+                        density="compact"
+                        disabled
                         :label="t('components.bewerbungForm.tabEwo.strasse')"
                         persistent-placeholder
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-strasse-textfield"
                       />
                     </v-col>
                     <v-col cols="8">
@@ -383,6 +383,9 @@
                         >
                           <v-text-field
                             v-model="bewerbung.ewo_hausnummer"
+                            data-test="bewerbungform-hausnummer-textfield"
+                            density="compact"
+                            disabled
                             :label="
                               t('components.bewerbungForm.tabEwo.hausnummer')
                             "
@@ -390,10 +393,7 @@
                             :rules="[
                               rules.required(t('composables.rules.required')),
                             ]"
-                            density="compact"
                             variant="outlined"
-                            disabled
-                            data-test="bewerbungform-hausnummer-textfield"
                           />
                         </v-col>
                         <v-col
@@ -402,16 +402,16 @@
                         >
                           <v-text-field
                             v-model="bewerbung.ewo_buchstabehausnummer"
+                            data-test="bewerbungform-buchstabehausnummer-textfield"
+                            density="compact"
+                            disabled
                             :label="
                               t(
                                 'components.bewerbungForm.tabEwo.buchstabeHausnummer'
                               )
                             "
                             persistent-placeholder
-                            density="compact"
                             variant="outlined"
-                            disabled
-                            data-test="bewerbungform-buchstabehausnummer-textfield"
                           />
                         </v-col>
                         <v-col
@@ -420,16 +420,16 @@
                         >
                           <v-text-field
                             v-model="bewerbung.ewo_appartmentnummer"
+                            data-test="bewerbungform-appartmentnummer-textfield"
+                            density="compact"
+                            disabled
                             :label="
                               t(
                                 'components.bewerbungForm.tabEwo.appartmentNummer'
                               )
                             "
                             persistent-placeholder
-                            density="compact"
                             variant="outlined"
-                            disabled
-                            data-test="bewerbungform-appartmentnummer-textfield"
                           />
                         </v-col>
                         <v-col
@@ -438,14 +438,14 @@
                         >
                           <v-text-field
                             v-model="bewerbung.ewo_stockwerk"
+                            data-test="bewerbungform-stockwerk-textfield"
+                            density="compact"
+                            disabled
                             :label="
                               t('components.bewerbungForm.tabEwo.stockwerk')
                             "
                             persistent-placeholder
-                            density="compact"
                             variant="outlined"
-                            disabled
-                            data-test="bewerbungform-stockwerk-textfield"
                           />
                         </v-col>
                         <v-col
@@ -454,16 +454,16 @@
                         >
                           <v-text-field
                             v-model="bewerbung.ewo_teilnummerhausnummer"
+                            data-test="bewerbungform-teilnummerhausnummer-textfield"
+                            density="compact"
+                            disabled
                             :label="
                               t(
                                 'components.bewerbungForm.tabEwo.teilnummerHausnummer'
                               )
                             "
                             persistent-placeholder
-                            density="compact"
                             variant="outlined"
-                            disabled
-                            data-test="bewerbungform-teilnummerhausnummer-textfield"
                           />
                         </v-col>
                       </v-row>
@@ -473,32 +473,35 @@
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_adresszusatz"
+                        data-test="bewerbungform-adresszusatz-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.adressZusatz')
                         "
                         persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-adresszusatz-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_wohnungsgeber"
+                        data-test="bewerbungform-wohnungsgeber-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.wohnungsgeber')
                         "
                         persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-wohnungsgeber-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-select
                         v-model="bewerbung.ewo_wohnungsstatus"
+                        data-test="bewerbungform-wohnungsstatus-select"
+                        density="compact"
+                        disabled
                         :items="WOHNUNGSSTATUS_ARTEN"
                         :label="
                           t('components.bewerbungForm.tabEwo.wohnungsstatus')
@@ -507,10 +510,7 @@
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-wohnungsstatus-select"
                       />
                     </v-col>
                   </v-row>
@@ -518,6 +518,9 @@
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_postleitzahl"
+                        data-test="bewerbungform-postleitzahl-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.postleitzahl')
                         "
@@ -525,15 +528,17 @@
                         :rules="[
                           rules.required(t('composables.rules.required')),
                         ]"
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-postleitzahl-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_ort"
+                        data-test="bewerbungform-ort-textfield"
+                        density="compact"
+                        disabled
+                        :label="t('components.bewerbungForm.tabEwo.ort')"
+                        persistent-placeholder
                         :rules="
                           bewerbung.validierungdeaktivieren
                             ? [rules.required(t('composables.rules.required'))]
@@ -548,17 +553,15 @@
                                 ),
                               ]
                         "
-                        :label="t('components.bewerbungForm.tabEwo.ort')"
-                        persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-ort-textfield"
                       />
                     </v-col>
                     <v-col class="col">
                       <v-text-field
                         v-model="bewerbung.ewo_inmuenchenseit"
+                        data-test="bewerbungform-inmuenchenwohnhaftseit-textfield"
+                        density="compact"
+                        disabled
                         :label="
                           t(
                             'components.bewerbungForm.tabEwo.inMuenchenWohnhaftSeit'
@@ -569,10 +572,7 @@
                           rules.required(t('composables.rules.required')),
                         ]"
                         type="date"
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-inmuenchenwohnhaftseit-textfield"
                       />
                     </v-col>
                   </v-row>
@@ -599,14 +599,14 @@
                           bewerbung.status != PERSONENSTATUS.STATUS_INERFASSUNG
                         "
                         v-model="bewerbung.ewo_konfliktfeld"
+                        data-test="bewerbungform-konfliktfelder-textarea"
+                        density="compact"
+                        disabled
                         :label="
                           t('components.bewerbungForm.tabEwo.konfliktfelder')
                         "
                         persistent-placeholder
-                        density="compact"
                         variant="outlined"
-                        disabled
-                        data-test="bewerbungform-konfliktfelder-textarea"
                       />
                     </v-col>
                   </v-row>
@@ -617,9 +617,9 @@
         </v-card>
       </v-tabs-window-item>
       <v-tabs-window-item
+        eager
         style="padding: 1em"
         value="bewerber"
-        eager
       >
         <v-card>
           <v-card-text>
@@ -627,32 +627,32 @@
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.derzeitausgeuebterberuf"
+                  autofocus
+                  data-test="bewerbungform-derzeitigerberuf-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.derzeitigerBeruf'
                     )
                   "
-                  persistent-placeholder
                   maxlength="255"
-                  density="compact"
+                  persistent-placeholder
                   variant="outlined"
-                  autofocus
-                  data-test="bewerbungform-derzeitigerberuf-textfeld"
                 />
               </v-col>
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.arbeitgeber"
+                  data-test="bewerbungform-arbeitgeber-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.arbeitgeber'
                     )
                   "
-                  persistent-placeholder
                   maxlength="255"
-                  density="compact"
+                  persistent-placeholder
                   variant="outlined"
-                  data-test="bewerbungform-arbeitgeber-textfeld"
                 />
               </v-col>
             </v-row>
@@ -660,19 +660,19 @@
               <v-col class="col">
                 <v-textarea
                   v-model="bewerbung.ausgeuebteehrenaemter"
+                  auto-grow
+                  clearable
+                  data-test="bewerbungform-ausgeuebteehrenaemter-textarea"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.ausgeuebteEhrenaemter'
                     )
                   "
-                  persistent-placeholder
                   maxlength="4000"
-                  density="compact"
-                  variant="outlined"
-                  clearable
+                  persistent-placeholder
                   rows="2"
-                  auto-grow
-                  data-test="bewerbungform-ausgeuebteehrenaemter-textarea"
+                  variant="outlined"
                   @keydown.ctrl.enter.prevent="handleKeydown"
                 />
               </v-col>
@@ -681,46 +681,46 @@
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.telefonnummer"
+                  data-test="bewerbungform-telefonnummerprivat-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.telefonnummerPrivat'
                     )
                   "
-                  persistent-placeholder
                   maxlength="255"
-                  density="compact"
+                  persistent-placeholder
                   variant="outlined"
-                  data-test="bewerbungform-telefonnummerprivat-textfeld"
                 />
               </v-col>
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.telefongesch"
+                  data-test="bewerbungform-telefonnummerdienstlich-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.telefonnummerDienstlich'
                     )
                   "
-                  persistent-placeholder
                   maxlength="255"
-                  density="compact"
+                  persistent-placeholder
                   variant="outlined"
-                  data-test="bewerbungform-telefonnummerdienstlich-textfeld"
                 />
               </v-col>
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.telefonmobil"
+                  data-test="bewerbungform-telefonnummermobil-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.telefonnummerMobil'
                     )
                   "
-                  persistent-placeholder
                   maxlength="255"
-                  density="compact"
+                  persistent-placeholder
                   variant="outlined"
-                  data-test="bewerbungform-telefonnummermobil-textfeld"
                 />
               </v-col>
             </v-row>
@@ -728,23 +728,25 @@
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.mailadresse"
-                  :rules="[rules.email(t('composables.rules.mail'))]"
+                  data-test="bewerbungform-mailadresse-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.mailAdresse'
                     )
                   "
-                  persistent-placeholder
                   maxlength="150"
+                  persistent-placeholder
+                  :rules="[rules.email(t('composables.rules.mail'))]"
                   type="email"
-                  density="compact"
                   variant="outlined"
-                  data-test="bewerbungform-mailadresse-textfeld"
                 />
               </v-col>
               <v-col class="col">
                 <v-text-field
                   v-model="bewerbung.bewerbungvom"
+                  data-test="bewerbungform-bewerbungvom-textfeld"
+                  density="compact"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.bewerbungVom'
@@ -753,14 +755,14 @@
                   persistent-placeholder
                   :rules="[rules.required(t('composables.rules.required'))]"
                   type="date"
-                  density="compact"
                   variant="outlined"
-                  data-test="bewerbungform-bewerbungvom-textfeld"
                 />
               </v-col>
               <v-col class="col">
                 <v-select
                   v-model="bewerbung.status"
+                  data-test="bewerbungform-status-select"
+                  density="compact"
                   :items="statuswerte"
                   :label="
                     t(
@@ -769,9 +771,7 @@
                   "
                   persistent-placeholder
                   :rules="[rules.required(t('composables.rules.required'))]"
-                  density="compact"
                   variant="outlined"
-                  data-test="bewerbungform-status-select"
                 />
               </v-col>
             </v-row>
@@ -779,6 +779,7 @@
               <v-col class="col">
                 <v-checkbox
                   v-model="bewerbung.warbereitstaetigals"
+                  data-test="bewerbungform-warbereitsalsverwaltungsrichtertaetig-checkbox"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.warBereitsAlsVerwaltungsrichterTaetig',
@@ -791,12 +792,12 @@
                       }
                     )
                   "
-                  data-test="bewerbungform-warbereitsalsverwaltungsrichtertaetig-checkbox"
                 />
               </v-col>
               <v-col class="col">
                 <v-checkbox
                   v-model="bewerbung.warbereitstaetigalsvorvorperiode"
+                  data-test="bewerbungform-warbereitsinvorperiodealsverwaltungsrichtertaetig-checkbox"
                   :label="
                     t(
                       'components.bewerbungForm.tabBewerberZusatzangaben.warBereitsInVorperiodeAlsVerwaltungsrichterTaetig',
@@ -809,7 +810,6 @@
                       }
                     )
                   "
-                  data-test="bewerbungform-warbereitsinvorperiodealsverwaltungsrichtertaetig-checkbox"
                 />
               </v-col>
             </v-row>
@@ -817,9 +817,9 @@
         </v-card>
       </v-tabs-window-item>
       <v-tabs-window-item
+        eager
         style="padding: 1em"
         value="bestaetigungVerfassungstreue"
-        eager
       >
         <v-card>
           <v-card-text>
@@ -845,16 +845,16 @@
               >
                 <template #default>
                   <v-file-upload-dropzone
-                    density="comfortable"
                     data-test="bewerbungform-bestaetigungverfassungstreue-fileuploaddropzone"
-                    :title="
-                      t(
-                        'components.bewerbungForm.tabBestaetigungVerfassungstreue.dateiAblegen'
-                      )
-                    "
+                    density="comfortable"
                     :subtitle="
                       t(
                         'components.bewerbungForm.tabBestaetigungVerfassungstreue.dateiDurchsuchen'
+                      )
+                    "
+                    :title="
+                      t(
+                        'components.bewerbungForm.tabBestaetigungVerfassungstreue.dateiAblegen'
                       )
                     "
                   />
@@ -864,11 +864,11 @@
                       <v-file-upload-item
                         v-for="(file, index) in files"
                         :key="file.name"
-                        :file="file"
                         clearable
+                        :file="file"
                         show-size
-                        @click:remove="onClickRemove(index)"
                         @click="dateiVerfassungstrueHerunterladen(file)"
+                        @click:remove="onClickRemove(index)"
                       />
                     </template>
                   </v-file-upload-list>
@@ -882,11 +882,11 @@
   </v-form>
   <yes-no-dialog
     v-model="showDialog"
-    :dialogtitle="
-      t('components.bewerbungForm.saveLeaveDialog.unsavedChangesDialogTitle')
-    "
     :dialogtext="
       t('components.bewerbungForm.saveLeaveDialog.unsavedChangesDialogText')
+    "
+    :dialogtitle="
+      t('components.bewerbungForm.saveLeaveDialog.unsavedChangesDialogTitle')
     "
     @no="abbruch"
     @yes="cancel"

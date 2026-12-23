@@ -7,8 +7,8 @@
         @save="save"
       />
       <e-w-o-buerger-select
-        :model-value="ewoBuergerSelectVisible"
         :e-w-o-buerger-data="ewoBuergerSelect"
+        :model-value="ewoBuergerSelectVisible"
         @cancel-buerger-select="cancelBuergerSelect"
         @select-buerger="einBuergerAusgewaehlt"
       />

@@ -12,17 +12,17 @@
         </v-col>
         <v-col class="text-right">
           <v-btn
-            variant="text"
-            :to="{ name: '/konfiguration/konfigurationindex' }"
             class="ml-auto mr-2"
             data-test="konfigurationform-abbrechen-button"
+            :to="{ name: '/konfiguration/konfigurationindex' }"
+            variant="text"
           >
             {{ t("components.konfigurationForm.buttons.abbrechen") }}
           </v-btn>
           <v-btn
             v-if="konfiguration.action === BEARBEIGUNGS_MODUS.EDIT_MODUS"
-            color="accent"
             class="mr-2"
+            color="accent"
             data-test="konfigurationform-felderLeeren-button"
             @click="felderLeeren"
           >
@@ -31,9 +31,9 @@
           <v-btn
             v-if="konfiguration.action === BEARBEIGUNGS_MODUS.EDIT_MODUS"
             color="action"
+            data-test="konfigurationform-speichern-button"
             :loading="isAnimation"
             type="submit"
-            data-test="konfigurationform-speichern-button"
           >
             {{ t("components.konfigurationForm.buttons.speichern") }}
           </v-btn>
@@ -43,25 +43,25 @@
         <v-col class="col">
           <v-select
             v-model="konfiguration.ehrenamtjustizart"
+            autofocus
+            data-test="konfigurationform-artehrenamtJustiz-select"
+            density="compact"
             :items="ehrenamtJustizArt"
             :label="t('components.konfigurationForm.artEhrenamtJustiz')"
             persistent-placeholder
             :rules="[rules.required(t('composables.rules.required'))]"
-            density="compact"
             variant="outlined"
-            autofocus
-            data-test="konfigurationform-artehrenamtJustiz-select"
           />
         </v-col>
         <v-col class="col">
           <v-text-field
             v-model="konfiguration.bezeichnung"
-            :label="t('components.konfigurationForm.bezeichnung')"
-            persistent-placeholder
-            maxlength="255"
-            density="compact"
-            variant="outlined"
             data-test="konfigurationform-bezeichnung-textfield"
+            density="compact"
+            :label="t('components.konfigurationForm.bezeichnung')"
+            maxlength="255"
+            persistent-placeholder
+            variant="outlined"
           />
         </v-col>
       </v-row>
@@ -72,13 +72,13 @@
         >
           <v-text-field
             v-model="konfiguration.amtsperiodevon"
-            :rules="[rules.required(t('composables.rules.required'))]"
+            data-test="konfigurationform-amtsperiodevon-textfield"
+            density="compact"
             :label="t('components.konfigurationForm.amtsperiodeVon')"
             persistent-placeholder
+            :rules="[rules.required(t('composables.rules.required'))]"
             type="date"
-            density="compact"
             variant="outlined"
-            data-test="konfigurationform-amtsperiodevon-textfield"
           />
         </v-col>
         <v-col
@@ -87,13 +87,13 @@
         >
           <v-text-field
             v-model="konfiguration.amtsperiodebis"
-            :rules="[rules.required(t('composables.rules.required'))]"
+            data-test="konfigurationform-amtsperiodebis-textfield"
+            density="compact"
             :label="t('components.konfigurationForm.amtsperiodeBis')"
             persistent-placeholder
+            :rules="[rules.required(t('composables.rules.required'))]"
             type="date"
-            density="compact"
             variant="outlined"
-            data-test="konfigurationform-amtsperiodebis-textfield"
           />
         </v-col>
       </v-row>
@@ -104,15 +104,15 @@
         >
           <v-text-field
             v-model="konfiguration.altervon"
+            data-test="konfigurationform-mindestalter-textfield"
+            density="compact"
+            :label="t('components.konfigurationForm.mindestalter')"
+            persistent-placeholder
             :rules="[
               rules.required(t('composables.rules.required')),
               rules.integer(t('composables.rules.numerisch')),
             ]"
-            :label="t('components.konfigurationForm.mindestalter')"
-            persistent-placeholder
-            density="compact"
             variant="outlined"
-            data-test="konfigurationform-mindestalter-textfield"
           />
         </v-col>
         <v-col
@@ -121,15 +121,15 @@
         >
           <v-text-field
             v-model="konfiguration.alterbis"
+            data-test="konfigurationform-hoechstalter-textfield"
+            density="compact"
+            :label="t('components.konfigurationForm.hoechstalter')"
+            persistent-placeholder
             :rules="[
               rules.required(t('composables.rules.required')),
               rules.integer(t('composables.rules.numerisch')),
             ]"
-            :label="t('components.konfigurationForm.hoechstalter')"
-            persistent-placeholder
-            density="compact"
             variant="outlined"
-            data-test="konfigurationform-hoechstalter-textfield"
           />
         </v-col>
       </v-row>
@@ -137,12 +137,12 @@
         <v-col class="col">
           <v-text-field
             v-model="konfiguration.staatsangehoerigkeit"
-            :rules="[rules.required(t('composables.rules.required'))]"
+            data-test="konfigurationform-staatsangehoerigkeit-textfield"
+            density="compact"
             :label="t('components.konfigurationForm.staatsangehoerigkeit')"
             persistent-placeholder
-            density="compact"
+            :rules="[rules.required(t('composables.rules.required'))]"
             variant="outlined"
-            data-test="konfigurationform-staatsangehoerigkeit-textfield"
           />
         </v-col>
       </v-row>
@@ -150,13 +150,13 @@
         <v-col class="col">
           <v-text-field
             v-model="konfiguration.wohnsitz"
-            :rules="[rules.required(t('composables.rules.required'))]"
-            :label="t('components.konfigurationForm.wohnsitz')"
-            persistent-placeholder
-            maxlength="255"
-            density="compact"
-            variant="outlined"
             data-test="konfigurationform-wohnsitz-textfield"
+            density="compact"
+            :label="t('components.konfigurationForm.wohnsitz')"
+            maxlength="255"
+            persistent-placeholder
+            :rules="[rules.required(t('composables.rules.required'))]"
+            variant="outlined"
           />
         </v-col>
       </v-row>
@@ -164,17 +164,17 @@
         <v-col class="col">
           <v-file-upload
             v-model="konfiguration.vorlageBestaetigungverfassungstreue_file"
-            :show-size="true"
             clearable
-            :rules="[rules.required(t('composables.rules.required'))]"
             data-test="konfigurationform-fileupload"
+            :rules="[rules.required(t('composables.rules.required'))]"
+            :show-size="true"
           >
             <template #default>
               <v-file-upload-dropzone
-                density="comfortable"
-                :title="t('components.konfigurationForm.dateiAblegen')"
-                :subtitle="t('components.konfigurationForm.dateiDurchsuchen')"
                 data-test="konfigurationform-uploaddropzone"
+                density="comfortable"
+                :subtitle="t('components.konfigurationForm.dateiDurchsuchen')"
+                :title="t('components.konfigurationForm.dateiAblegen')"
               />
 
               <v-file-upload-list class="upload-list">
@@ -182,11 +182,11 @@
                   <v-file-upload-item
                     v-for="(file, index) in files"
                     :key="file.name"
-                    :file="file"
                     clearable
+                    :file="file"
                     show-size
-                    @click:remove="onClickRemove(index)"
                     @click="musterVerfassungstrueAnzeigen(file)"
+                    @click:remove="onClickRemove(index)"
                   />
                 </template>
               </v-file-upload-list>

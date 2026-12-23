@@ -2,16 +2,16 @@
   <v-container fluid>
     <v-row density="compact">
       <muc-callout
-        type="info"
         class="w-100"
+        type="info"
       >
         <template #content>
           <p>
             {{ t("verfassungstreue.anleitung.herunterladen") }}
           </p>
           <muc-button
-            variant="primary"
             data-test="verfassungstreuebestaetigen-musterherunterladen-button"
+            variant="primary"
             @click="erstellenVerfassungstreueMuster"
           >
             {{ t("verfassungstreue.buttons.musterHerunterladen") }}
@@ -38,11 +38,11 @@
           })
         "
         :button-text="t('verfassungstreue.buttonText')"
+        data-test="verfassungstreuebestaetigen-filedropzone"
         :invalid-amount-warning="t('verfassungstreue.invalidAmountWarning')"
         :max-file-size="maxFileSize"
-        :multiple="false"
         :max-file-size-warning="t('verfassungstreue.maxFileSizeWarning')"
-        data-test="verfassungstreuebestaetigen-filedropzone"
+        :multiple="false"
         @files="handleFiles"
         @warning="clearFiles"
       />
@@ -60,11 +60,11 @@
           id="dateiVerfassungstreue"
           v-model="dateiNameVerfassungstreue"
           class="mb-5 no-pointer"
-          :label="t('verfassungstreue.dateiname')"
-          :required="true"
-          :error-msg="errorMsgDateiVerfassungstreue"
-          readonly
           data-test="verfassungstreuebestaetigen-dateinameverfassungstreue-mucinput"
+          :error-msg="errorMsgDateiVerfassungstreue"
+          :label="t('verfassungstreue.dateiname')"
+          readonly
+          :required="true"
         />
       </div>
     </v-row>
@@ -73,14 +73,14 @@
       <v-col
         class="button-wrapper"
         cols="12"
-        sm="12"
-        md="3"
         lg="2"
+        md="3"
+        sm="12"
         xl="2"
       >
         <muc-button
-          variant="primary"
           data-test="verfassungstreuebestaetigen-zurueck-button"
+          variant="primary"
           @click="previousStep"
         >
           {{ t("verfassungstreue.buttons.zurueck") }}
@@ -92,14 +92,14 @@
       <v-col
         class="button-wrapper"
         cols="12"
-        sm="9"
-        md="3"
         lg="2"
+        md="3"
+        sm="9"
         xl="2"
       >
         <muc-button
-          variant="primary"
           data-test="verfassungstreuebestaetigen-speichern-button"
+          variant="primary"
           @click="save"
         >
           {{ t("verfassungstreue.buttons.speichern") }}

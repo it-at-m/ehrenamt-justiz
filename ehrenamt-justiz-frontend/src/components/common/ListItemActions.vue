@@ -6,10 +6,10 @@
   >
     <template #activator="{ props }">
       <v-btn
-        variant="text"
-        icon
-        v-bind="props"
         data-test="listitemactions-button"
+        icon
+        variant="text"
+        v-bind="props"
         @click.stop
       >
         <v-icon :icon="mdiDotsVertical" />

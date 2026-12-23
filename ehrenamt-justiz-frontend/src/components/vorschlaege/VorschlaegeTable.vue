@@ -9,13 +9,13 @@
           >
             <v-text-field
               v-model="search"
-              prepend-inner-icon="mdi-magnify"
-              :label="t('components.vorschlaegeTable.suche')"
-              single-line
-              hide-details
-              clearable
               autofocus
+              clearable
               data-test="vorschlaegetable-suche-textfield"
+              hide-details
+              :label="t('components.vorschlaegeTable.suche')"
+              prepend-inner-icon="mdi-magnify"
+              single-line
               @keydown.enter.prevent="enableReload && reload()"
             />
           </v-col>
@@ -24,13 +24,13 @@
             cols="2"
           >
             <v-btn
+              color="confirmDelete"
+              data-test="vorschlaegetable-loeschen-button"
               :disabled="
                 !user ||
                 !user.authorities.includes('DELETE_EHRENAMTJUSTIZDATEN') ||
                 selectedUUIDs.length == 0
               "
-              color="confirmDelete"
-              data-test="vorschlaegetable-loeschen-button"
               @click="deleteRequested"
               >{{ t("components.vorschlaegeTable.buttons.loeschen") }}</v-btn
             >
@@ -40,13 +40,13 @@
             cols="3"
           >
             <v-btn
+              color="accent"
+              data-test="vorschlaegetable-aufbewerbungslistesetzen-button"
               :disabled="
                 !user ||
                 !user.authorities.includes('READ_EHRENAMTJUSTIZDATEN') ||
                 selectedUUIDs.length == 0
               "
-              color="accent"
-              data-test="vorschlaegetable-aufbewerbungslistesetzen-button"
               :loading="bewerberListeAnimationAktiv"
               @click="aufBewerberlisteSetzen"
               >{{
@@ -61,14 +61,14 @@
             cols="3"
           >
             <v-btn
+              color="accent"
+              data-test="vorschlaegetable-datenherunterladen-button"
               :disabled="
                 !user ||
                 !user.authorities.includes(
                   'READ_EHRENAMTJUSTIZDATEN_AUSKUNFTSSPERRE'
                 )
               "
-              color="accent"
-              data-test="vorschlaegetable-datenherunterladen-button"
               @click="datenHerunterladen"
               >{{
                 t("components.vorschlaegeTable.buttons.datenHerunterladen")
@@ -83,27 +83,27 @@
         :headers="headers"
         :items="personenTableData"
         :items-length="totalItems"
-        show-select
         :items-per-page-text="
           t('components.vorschlaegeTable.table.itemsperpagetext')
         "
-        :row-props="getRowProps"
         :loading="loadingAnimationAktiv"
         :multi-sort="true"
+        :row-props="getRowProps"
+        show-select
         @update:options="loadItems"
       >
         <template #top>
           <delete-dialog
             v-model="deleteDialogVisible"
-            :is-animation="deleteAnimationAktiv"
             :descriptor-string="
               t('components.vorschlaegeTable.table.delete.dialogtext', {
                 count: selectedUUIDs.length,
               })
             "
+            :is-animation="deleteAnimationAktiv"
             :type-string="2"
-            @delete="deleteConfirmed"
             @cancel="deleteCanceled"
+            @delete="deleteConfirmed"
           />
         </template>
         <template #[`item.geburtsdatum`]="{ internalItem }">
@@ -189,10 +189,10 @@
                 t
               )
             "
+            color="primary"
+            data-test="vorschlaegetable-selectall-checkbox"
             :indeterminate="someSelected && !allSelected"
             :model-value="allSelected"
-            data-test="vorschlaegetable-selectall-checkbox"
-            color="primary"
             @update:model-value="selectAll(!allSelected)"
           />
         </template>
@@ -206,15 +206,15 @@
     </v-card>
     <yes-no-dialog
       v-model="yesNoDialogVisible"
-      :dialogtitle="
-        t(
-          'components.vorschlaegeTable.table.aufBewerberlisteSetzen.dialogtitle'
-        )
-      "
       :dialogtext="
         t(
           'components.vorschlaegeTable.table.aufBewerberlisteSetzen.dialogtext',
           { count: selectedUUIDs.length }
+        )
+      "
+      :dialogtitle="
+        t(
+          'components.vorschlaegeTable.table.aufBewerberlisteSetzen.dialogtitle'
         )
       "
       :is-animation="bewerberListeAnimationAktiv"

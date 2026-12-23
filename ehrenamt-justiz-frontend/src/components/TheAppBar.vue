@@ -2,8 +2,8 @@
   <v-app-bar color="primary">
     <v-row class="align-center">
       <v-col
-        cols="5"
         class="d-flex align-center justify-start"
+        cols="5"
       >
         <v-app-bar-nav-icon
           class="mx-2"
@@ -19,8 +19,8 @@
                   v-bind="props"
                 >
                   <v-icon
-                    size="mdi-18px"
                     :icon="mdiCircle"
+                    size="mdi-18px"
                 /></span>
               </template>
               <span>{{ t("app.state.gateway") }}</span>
@@ -32,8 +32,8 @@
                   v-bind="props"
                 >
                   <v-icon
-                    size="mdi-18px"
                     :icon="mdiCircle"
+                    size="mdi-18px"
                 /></span>
               </template>
               <span>{{ t("app.state.backend") }}</span>
@@ -45,8 +45,8 @@
                   v-bind="props"
                 >
                   <v-icon
-                    size="mdi-18px"
                     :icon="mdiCircle"
+                    size="mdi-18px"
                 /></span>
               </template>
               <span>{{ t("app.state.eai") }}</span>
@@ -58,8 +58,8 @@
                   v-bind="props"
                 >
                   <v-icon
-                    size="mdi-18px"
                     :icon="mdiCircle"
+                    size="mdi-18px"
                 /></span>
               </template>
               <span>{{ t("app.state.aenderungsservice") }}</span>
@@ -70,16 +70,16 @@
         </router-link>
       </v-col>
       <v-col
-        cols="4"
         class="d-flex justify-start"
+        cols="4"
       >
         <span class="text-secondary font-weight-bold">
           <h3>{{ labelApp }}</h3></span
         >
       </v-col>
       <v-col
-        cols="3"
         class="d-flex align-center justify-end"
+        cols="3"
       >
         <ad2-image-avatar
           v-if="userinfo != null"
@@ -89,9 +89,9 @@
           <template #activator="{ props }">
             <span v-bind="props">
               <v-btn
-                style="font-size: 12px"
-                :icon="mdiHelp"
                 data-test="app-bar-help-button"
+                :icon="mdiHelp"
+                style="font-size: 12px"
                 @click="hilfeAnzeigen"
             /></span>
           </template>
@@ -101,9 +101,9 @@
         <app-switcher
           v-if="appswitcherBaseUrl"
           :base-url="appswitcherBaseUrl"
+          class="mr-2"
           :tags="['global']"
           variant="text"
-          class="mr-2"
         />
       </v-col>
     </v-row>

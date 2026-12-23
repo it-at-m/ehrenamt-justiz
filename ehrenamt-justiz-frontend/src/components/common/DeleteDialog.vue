@@ -20,17 +20,17 @@
       <v-card-actions>
         <v-spacer />
         <v-btn
-          variant="text"
           data-test="deletedialog-abbrechen-button"
+          variant="text"
           @click="cancel"
         >
           {{ t("components.deleteDialog.buttons.abbrechen") }}
         </v-btn>
         <v-btn
           color="confirmDelete"
-          variant="text"
           data-test="deletedialog-loeschen-button"
           :loading="isAnimation"
+          variant="text"
           @click="deleteItem"
         >
           {{ t("components.deleteDialog.buttons.loeschen") }}

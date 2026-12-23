@@ -3,8 +3,8 @@
     v-model="visible"
     max-width="800"
     @click:outside="closeOnlineHelp()"
-    @keydown.esc.prevent="closeOnlineHelp()"
     @keydown.enter.prevent="closeOnlineHelp()"
+    @keydown.esc.prevent="closeOnlineHelp()"
   >
     <v-toolbar>
       <v-toolbar-title>{{
