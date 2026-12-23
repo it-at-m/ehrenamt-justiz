@@ -1,0 +1,20 @@
+{
+  "logon": {
+    "username": "soadmin",
+    "password": "soadmin"
+  },
+  "bewerberdaten": {
+    "vorname": "Christopher Manfred",
+    "nachname": "König",
+    "geburtsdatum": "1940-01-03",
+    "beruf": "Lehrer",
+    "arbeitgeber": "LHM München",
+    "ausgeuebteehrenaemter": "Ersthelfer im Roten Kreuz",
+    "mail": "christopher.koenig@freenet.de",
+    "telefonnummer": "089-308594",
+    "telefonnummerdienstlich": "089-233-39454",
+    "telefonnummermobil": "+49 169 93543935",
+    "warbereitsalsverwaltungsrichtertaetig": true,
+    "warbereitsinvorperiodealsverwaltungsrichtertaetig": true
+  }
+}
