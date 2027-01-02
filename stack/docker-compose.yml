@@ -214,7 +214,7 @@ services:
   online:
     profiles:
       - online
-    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-online:dev@sha256:a5166189e1e908a27a1c9fd05dd6df1ea7a1d37f4d85554ca02a7ecc1eb21084
+    image: ghcr.io/it-at-m/ehrenamt-justiz/ehrenamt-justiz-online:dev@sha256:57e4f2722636f157e957a0973eb7381398ac4f7b671cadcebdca045d43a63f25
     ports:
       - "8082:8080"
     networks:
